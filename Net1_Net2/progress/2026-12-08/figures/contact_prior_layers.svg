@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1430" viewBox="0 0 1250 1430" role="img" aria-labelledby="title desc">
+<title id="title">Net1의 학습된 접촉 위치 추정층</title><desc id="desc">표면점과 손 부위 그룹을 각각 16차원으로 투영한 뒤, 내적과 관측 마스크로 표면 가중치를 계산한다. 위치, 법선, 모멘트의 가중평균을 이용해 팁 쌍을 채점하고 배정안 점수에 더한다. 학습 때에는 같은 표면점 점수를 Net2와 공유하고 118건 평가에서는 원본 Net2가 표면점을 탐색한다.</desc>
+<style>text{font-family:'NanumBarunGothic','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#546e83"/></marker></defs>
+<rect x="0" y="0" width="1250" height="1430" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="38" y="57" font-size="40" font-weight="700" fill="#172b40" text-anchor="start">Net1은 접촉 위치를 어떻게 미리 예상하나?</text>
+<text x="40" y="99" font-size="21" font-weight="400" fill="#466075" text-anchor="start">한 배정안에서 같은 팁에 맡긴 손 부위들을 한 그룹으로 묶고, 그룹마다 물체 표면점에 가중치를 준다.</text>
+<rect x="40" y="130" width="571" height="187" rx="9" fill="#eef5fb" stroke="#24628c" stroke-width="1.5"/>
+<rect x="639" y="130" width="571" height="187" rx="9" fill="#f6f2fb" stroke="#624a90" stroke-width="1.5"/>
+<text x="62" y="165" font-size="26" font-weight="700" fill="#24628c" text-anchor="start">물체 표면점 입력</text>
+<text x="660" y="165" font-size="26" font-weight="700" fill="#624a90" text-anchor="start">팁이 담당하는 손 부위 그룹 입력</text>
+<text x="62" y="206" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">각 점의 패치 특징 256개 + 점 특징 10개</text>
+<text x="62" y="239" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">Linear 266 → 256, GELU, Linear 256 → 128</text>
+<text x="62" y="286" font-size="21" font-weight="700" fill="#24628c" text-anchor="start">점마다 128 → 16 선형 투영 K (편향 없음)</text>
+<text x="660" y="206" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">손 부위 특징 256 → 128 → 128 (중간 GELU)</text>
+<text x="660" y="239" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">같은 팁의 부위들을 합산 → Linear 128 → 128</text>
+<text x="660" y="286" font-size="21" font-weight="700" fill="#624a90" text-anchor="start">그룹마다 128 → 16 선형 투영 Q (편향 없음)</text>
+<path d="M325 317 V337 H625 V352" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M925 317 V337 H625" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="360" width="1170" height="127" rx="9" fill="#f6f8fa" stroke="#cbd6df" stroke-width="1.5"/>
+<text x="62" y="395" font-size="26" font-weight="700" fill="#172b40" text-anchor="start">같은 표면점도 담당 그룹에 따라 다른 점수를 받는다</text>
+<text x="62" y="438" font-size="22" font-weight="700" fill="#172b40" text-anchor="start">각 그룹과 표면점의 점수 = Q와 K의 내적 ÷ 4</text>
+<text x="62" y="467" font-size="18" font-weight="400" fill="#466075" text-anchor="start">16차원 내적을 √16으로 나눈다.</text>
+<path d="M638 417 V471" fill="none" stroke="#cbd6df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="659" y="435" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">관측 접촉 주변의 후보만 남기고 표면점 축으로 softmax</text>
+<text x="659" y="466" font-size="18" font-weight="400" fill="#466075" text-anchor="start">유효 그룹의 관측이 비어 있으면 전체 표면을 허용한다.</text>
+<path d="M625 487 V517" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="40" y="526" width="1170" height="243" rx="9" fill="#f6f2fb" stroke="#624a90" stroke-width="1.5"/>
+<text x="62" y="562" font-size="26" font-weight="700" fill="#624a90" text-anchor="start">표면점의 가중평균이 한 팁의 예상 접촉 위치가 된다</text>
+<text x="63" y="597" font-size="18" font-weight="400" fill="#466075" text-anchor="start">허용점 세 개를 그린 예시</text>
+<path d="M91 707 Q161 632 246 641 Q323 647 382 704" fill="none" stroke="#bdc8d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M113 686 L314.1 679.1" fill="none" stroke="#c5b8d1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<circle cx="113" cy="686" r="6" fill="#c5b8da" stroke="#fff" stroke-width="2"/>
+<text x="113" y="666" font-size="18" font-weight="700" fill="#624a90" text-anchor="middle">0.1</text>
+<path d="M233 641 L314.1 679.1" fill="none" stroke="#c5b8d1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<circle cx="233" cy="641" r="9" fill="#a18cbd" stroke="#fff" stroke-width="2"/>
+<text x="233" y="621" font-size="18" font-weight="700" fill="#624a90" text-anchor="middle">0.2</text>
+<path d="M366 689 L314.1 679.1" fill="none" stroke="#c5b8d1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<circle cx="366" cy="689" r="14" fill="#624a90" stroke="#fff" stroke-width="2"/>
+<text x="366" y="669" font-size="18" font-weight="700" fill="#624a90" text-anchor="middle">0.7</text>
+<path d="M307.1 679.1 l7 -7 7 7 -7 7 z" fill="none" stroke="#12665f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314.1 690.1 v21 h-34" fill="none" stroke="#12665f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="731" font-size="18" font-weight="700" fill="#12665f" text-anchor="middle">예상 위치</text>
+<path d="M472 594 V741" fill="none" stroke="#d5cce0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500" y="611" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">각 점에 위치 x, 안쪽 법선 n, 모멘트 x × n이 있다.</text>
+<text x="500" y="646" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">같은 가중치로 세 벡터를 각각 평균낸다.</text>
+<text x="500" y="687" font-size="22" font-weight="700" fill="#624a90" text-anchor="start">팁 1개 → 위치 3 + 법선 3 + 모멘트 3 = 9개 값</text>
+<text x="500" y="730" font-size="18" font-weight="400" fill="#466075" text-anchor="start">x는 무게중심에서 잰 변위를 물체 반지름으로 나눈 값이다.</text>
+<path d="M625 769 V796" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="40" y="804" width="1170" height="221" rx="9" fill="#f2f8f7" stroke="#12665f" stroke-width="1.5"/>
+<text x="62" y="842" font-size="26" font-weight="700" fill="#12665f" text-anchor="start">팁끼리 짝을 지었을 때의 기하를 작은 신경망으로 채점한다</text>
+<text x="62" y="888" font-size="21" font-weight="700" fill="#172b40" text-anchor="start">팁 쌍마다 기하 특징 6개</text>
+<text x="62" y="921" font-size="18" font-weight="400" fill="#172b40" text-anchor="start">예상 위치 사이 거리, 중점과 무게중심의 거리,</text>
+<text x="62" y="949" font-size="18" font-weight="400" fill="#172b40" text-anchor="start">법선과 모멘트의 관계 등</text>
+<path d="M452 901 h52" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="519" y="864" width="291" height="112" rx="7" fill="#fff" stroke="#98bfba" stroke-width="1.5"/>
+<text x="665" y="894" font-size="18" font-weight="700" fill="#12665f" text-anchor="middle">모든 팁 쌍에 같은 MLP</text>
+<text x="665" y="925" font-size="20" font-weight="400" fill="#172b40" text-anchor="middle">Linear 6 → 32, GELU</text>
+<text x="665" y="954" font-size="18" font-weight="400" fill="#172b40" text-anchor="middle">Linear 32 → 1 (편향 없음)</text>
+<path d="M826 901 h48" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="893" y="888" font-size="21" font-weight="700" fill="#12665f" text-anchor="start">배정안의 보정 점수</text>
+<text x="893" y="921" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">팁 1–2, 1–3, 2–3</text>
+<text x="893" y="949" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">세 쌍의 점수를 평균</text>
+<text x="62" y="998" font-size="18" font-weight="400" fill="#466075" text-anchor="start">마지막 층의 가중치는 0으로 초기화하며, 학습하며 쌍별 점수가 달라진다.</text>
+<path d="M625 1025 V1050" fill="none" stroke="#546e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="40" y="1058" width="1170" height="85" rx="9" fill="#edf4f8" stroke="#24628c" stroke-width="1.5"/>
+<text x="625" y="1094" font-size="24" font-weight="700" fill="#24628c" text-anchor="middle">기본 PRN 배정안 점수 + 팁 쌍의 평균 보정 점수 = 최종 Net1 배정안 점수</text>
+<text x="625" y="1125" font-size="19" font-weight="400" fill="#466075" text-anchor="middle">각 배정안을 이렇게 채점해 평가 때 상위 최대 3개를 넘긴다.</text>
+<text x="40" y="1201" font-size="28" font-weight="700" fill="#172b40" text-anchor="start">모델을 학습할 때와 118건을 평가할 때</text>
+<rect x="40" y="1223" width="572" height="164" rx="9" fill="#f8f8f6" stroke="#c6c2b6" stroke-width="1.5"/>
+<rect x="638" y="1223" width="572" height="164" rx="9" fill="#f3f7fa" stroke="#b4c4d1" stroke-width="1.5"/>
+<text x="61" y="1262" font-size="24" font-weight="700" fill="#55483a" text-anchor="start">학습 · 접촉 점수를 Net2와 공유</text>
+<text x="61" y="1299" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">Net1은 정답 배정 분포를 학습한다. Net2의 둘째 점</text>
+<text x="61" y="1329" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">이후에는 기존 점수에 학습 계수 × Q·K/4를 더한다.</text>
+<text x="61" y="1359" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">정답 접촉점을 맞히는 손실도 같은 투영층에 전달된다.</text>
+<text x="660" y="1262" font-size="24" font-weight="700" fill="#24628c" text-anchor="start">평가 · 원본 Net2가 세 표면점을 탐색</text>
+<text x="660" y="1299" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">학습한 Net1이 예측 위치로 배정안을 평가한다.</text>
+<text x="660" y="1329" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">원본 Net2와 LP가 각 배정의 접촉점 후보를 생성하고</text>
+<text x="660" y="1359" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">외력 점수로 첫 파지 하나를 선택한다.</text>
+</svg>
