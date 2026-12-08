@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1242" viewBox="0 0 1250 1242" role="img" aria-labelledby="title description">
+<title id="title">원본 단일 파지와 두 후보 탐색 방식의 구조 비교</title>
+<desc id="description">원본 기준선에서는 원본 Net1이 한 배정안을 고르고 원본 Net2가 세 접촉점을 직접 선택해 70/156건 성공했다. 후보 탐색에서는 같은 손과 물체 관측에서 원본 Net1과 접촉 위치를 미리 보는 Net1을 독립적으로 평가한다. 각 방법은 상위 세 팁 배정안을 최대 세 개 선택한다. 같은 원본 Net2를 이용해 두 접촉점은 빔 탐색으로 찾고 세 번째는 허용 영역에서 열거한다. LP 및 근접점 보정, 중복 보완 후 외력 점수 1위 후보를 MuJoCo에서 시험한다. 원본 Net1은 117건, 접촉 예상 Net1은 118건 성공한다.</desc>
+<style>text {font-family: 'NanumBarunGothic', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif;}</style>
+<defs>
+<marker id="arrow-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#42596d"/></marker>
+<marker id="arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#24628c"/></marker>
+<marker id="arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#624a90"/></marker>
+<marker id="arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#12665f"/></marker>
+</defs>
+<rect x="0" y="0" width="1250" height="1242" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="38" y="56" font-size="39" font-weight="700" fill="#172b40" text-anchor="start">원본 단일 파지와 두 후보 탐색 방식</text>
+<text x="40" y="89" font-size="22" font-weight="400" fill="#466075" text-anchor="start">같은 손과 물체 관측에서 세 방식을 각각 실행하고 MuJoCo 첫 파지의 성공 여부를 비교했다.</text>
+<rect x="40" y="113" width="1170" height="151" rx="9" fill="#faf8f4" stroke="#aa9e89" stroke-width="1.7"/>
+<text x="62" y="150" font-size="27" font-weight="700" fill="#55483a" text-anchor="start">원본 기준선</text>
+<text x="62" y="199" font-size="22" font-weight="700" fill="#55483a" text-anchor="start">원본 Net1</text>
+<text x="62" y="230" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">가장 높은 점수의 배정안 1개</text>
+<path d="M 292 204 h 40" fill="none" stroke="#6c6357" stroke-width="2" marker-end="url(#arrow-s)"/>
+<text x="355" y="199" font-size="22" font-weight="700" fill="#55483a" text-anchor="start">원본 Net2</text>
+<text x="355" y="230" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">앞선 점을 조건으로 최고점 1개씩 선택</text>
+<path d="M 666 204 h 40" fill="none" stroke="#6c6357" stroke-width="2" marker-end="url(#arrow-s)"/>
+<text x="729" y="199" font-size="22" font-weight="700" fill="#55483a" text-anchor="start">MuJoCo</text>
+<text x="729" y="230" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">세 점으로 첫 시도 1회</text>
+<path d="M 921 204 h 33" fill="none" stroke="#6c6357" stroke-width="2" marker-end="url(#arrow-s)"/>
+<text x="1093" y="207" font-size="32" font-weight="700" fill="#55483a" text-anchor="end">70 / 156</text>
+<text x="1185" y="207" font-size="20" font-weight="700" fill="#55483a" text-anchor="end">44.9%</text>
+<text x="40" y="307" font-size="28" font-weight="700" fill="#172b40" text-anchor="start">배정안을 넓힌 두 방식</text>
+<g transform="translate(0 210)">
+<rect x="40" y="120" width="1170" height="57" rx="7" fill="#f2f5f7" stroke="#c9d4dc" stroke-width="1.5"/>
+<text x="61" y="156" font-size="22" font-weight="700" fill="#172b40" text-anchor="start">공통 입력</text>
+<path d="M 172 134 V 163" fill="none" stroke="#c9d4dc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="193" y="156" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">물체 표면점과 법선, 손 부위별 관측 접촉, 가능한 세 팁 배정안</text>
+<path d="M 625 177 V 192 H 321 V 207" fill="none" stroke="#24628c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-a)"/>
+<path d="M 625 192 H 929 V 207" fill="none" stroke="#624a90" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-b)"/>
+<rect x="40" y="212" width="572" height="245" rx="10" fill="#eef5fb" stroke="#24628c" stroke-width="1.7"/>
+<rect x="638" y="212" width="572" height="245" rx="10" fill="#f6f2fb" stroke="#624a90" stroke-width="1.7"/>
+<text x="61" y="241" font-size="17" font-weight="700" fill="#24628c" text-anchor="start">Figure 2(b) · PRN</text>
+<text x="61" y="278" font-size="31" font-weight="700" fill="#24628c" text-anchor="start">원본 Net1</text>
+<text x="61" y="321" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">손 부위의 특징을 배정안의 그룹별로 합친다.</text>
+<text x="61" y="352" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">파지 문맥과 그룹 크기를 붙여 그룹별 MLP로 변환하고,</text>
+<text x="61" y="383" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">그룹 특징의 합을 이용해 배정안 점수를 낸다.</text>
+<text x="659" y="241" font-size="17" font-weight="700" fill="#624a90" text-anchor="start">Figure 2(b) · PRN</text>
+<text x="659" y="278" font-size="30" font-weight="700" fill="#624a90" text-anchor="start">접촉 위치를 미리 보는 Net1</text>
+<text x="659" y="321" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">손 부위 그룹별로 후보 표면점에 가중치를 부여해</text>
+<text x="659" y="352" font-size="21" font-weight="400" fill="#172b40" text-anchor="start">각 팁의 예상 위치, 법선, 모멘트를 구한다.</text>
+<text x="659" y="383" font-size="20" font-weight="400" fill="#172b40" text-anchor="start">팁 쌍별 MLP 점수의 평균을 기본 배정안 점수에 더한다.</text>
+<rect x="41" y="405" width="570" height="51" rx="6" fill="#dae9f4" stroke="none" stroke-width="1.5"/>
+<text x="326" y="438" font-size="21" font-weight="700" fill="#24628c" text-anchor="middle">출력    이 모델이 고른 배정안 최대 3개</text>
+<rect x="639" y="405" width="570" height="51" rx="6" fill="#e9e2f3" stroke="none" stroke-width="1.5"/>
+<text x="924" y="438" font-size="21" font-weight="700" fill="#624a90" text-anchor="middle">출력    이 모델이 고른 배정안 최대 3개</text>
+<path d="M 321 457 V 479" fill="none" stroke="#24628c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-a)"/>
+<path d="M 924 457 V 479" fill="none" stroke="#624a90" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-b)"/>
+<rect x="40" y="485" width="1170" height="349" rx="10" fill="#f8fafb" stroke="#bccbd3" stroke-width="1.5"/>
+<text x="63" y="530" font-size="28" font-weight="700" fill="#172b40" text-anchor="start">공통 탐색과 선택</text>
+<text x="313" y="528" font-size="21" font-weight="400" fill="#466075" text-anchor="start">아래 절차를 각 모델의 후보 목록에 따로 적용한다.</text>
+<rect x="63" y="552" width="342" height="256" rx="8" fill="#ffffff" stroke="#c4cfd7" stroke-width="1.5"/>
+<rect x="453" y="552" width="342" height="256" rx="8" fill="#ffffff" stroke="#c4cfd7" stroke-width="1.5"/>
+<rect x="843" y="552" width="342" height="256" rx="8" fill="#ffffff" stroke="#c4cfd7" stroke-width="1.5"/>
+<text x="80" y="581" font-size="16" font-weight="700" fill="#12665f" text-anchor="start">Figure 2(c) · CAN</text>
+<text x="80" y="615" font-size="23" font-weight="700" fill="#172b40" text-anchor="start">원본 Net2의 빔 탐색</text>
+<text x="470" y="581" font-size="16" font-weight="700" fill="#12665f" text-anchor="start">선형계획법(LP)</text>
+<text x="470" y="615" font-size="23" font-weight="700" fill="#172b40" text-anchor="start">세 번째 점과 하중 여유</text>
+<text x="860" y="581" font-size="16" font-weight="700" fill="#12665f" text-anchor="start">동결된 외력 순위 모델</text>
+<text x="860" y="615" font-size="23" font-weight="700" fill="#172b40" text-anchor="start">첫 파지 선택</text>
+<path d="M 102 657 L 166 641" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 102 657 L 166 671" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 102 672 L 166 683" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 166 641 L 225 638" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 166 641 L 225 652" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 166 671 L 225 671" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 166 683 L 225 686" fill="none" stroke="#94aab4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="102" cy="657" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="102" cy="672" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="166" cy="641" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="166" cy="671" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="166" cy="683" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="225" cy="638" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="225" cy="652" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="225" cy="671" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<circle cx="225" cy="686" r="4.6" fill="#12665f" stroke="none" stroke-width="2"/>
+<text x="320" y="667" font-size="19" font-weight="700" fill="#12665f" text-anchor="middle">최대 8쌍</text>
+<text x="80" y="726" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">첫 점을 고르고, 그 위치를 조건으로</text>
+<text x="80" y="756" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">둘째 점을 채점한다. 누적 점수가 높은</text>
+<text x="80" y="786" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">앞의 두 점 조합을 최대 8개 유지한다.</text>
+<rect x="472" y="642" width="126" height="42" rx="5" fill="#e7eef1" stroke="none" stroke-width="1.5"/>
+<text x="535" y="670" font-size="19" font-weight="700" fill="#172b40" text-anchor="middle">앞의 두 점</text>
+<rect x="630" y="642" width="126" height="42" rx="5" fill="#daf0ed" stroke="none" stroke-width="1.5"/>
+<text x="693" y="670" font-size="19" font-weight="700" fill="#12665f" text-anchor="middle">셋째 허용점</text>
+<text x="614" y="673" font-size="26" font-weight="700" fill="#466075" text-anchor="middle">×</text>
+<text x="470" y="726" font-size="18.5" font-weight="400" fill="#172b40" text-anchor="start">각 쌍에 셋째 팁의 허용점을 모두 붙인다.</text>
+<text x="470" y="756" font-size="18.5" font-weight="400" fill="#172b40" text-anchor="start">14방향 최약 하중을 비교하고 팁당 이웃</text>
+<text x="470" y="786" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">7곳을 탐색해 배정안당 2개까지 남긴다.</text>
+<circle cx="872" cy="642" r="4.5" fill="#1f786f" stroke="none" stroke-width="2"/>
+<circle cx="886" cy="642" r="4.5" fill="#1f786f" stroke="none" stroke-width="2"/>
+<circle cx="900" cy="642" r="4.5" fill="#1f786f" stroke="none" stroke-width="2"/>
+<path d="M 915 642 h 61" fill="none" stroke="#33897e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="872" cy="663" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<circle cx="886" cy="663" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<circle cx="900" cy="663" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<path d="M 915 663 h 49" fill="none" stroke="#c9d3d8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="872" cy="684" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<circle cx="886" cy="684" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<circle cx="900" cy="684" r="4.5" fill="#bdcad1" stroke="none" stroke-width="2"/>
+<path d="M 915 684 h 37" fill="none" stroke="#c9d3d8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1058" y="668" font-size="20" font-weight="700" fill="#12665f" text-anchor="middle">1위 파지</text>
+<text x="860" y="726" font-size="18.5" font-weight="400" fill="#172b40" text-anchor="start">중복을 보완한 후보 4~6개를 비교한다.</text>
+<text x="860" y="756" font-size="19" font-weight="400" fill="#172b40" text-anchor="start">예측 통과 확률에 후보 간 상대 하중</text>
+<text x="860" y="786" font-size="18.5" font-weight="400" fill="#172b40" text-anchor="start">여유를 반영한 순위 점수로 1개를 고른다.</text>
+<path d="M 407 674 h 41" fill="none" stroke="#42596d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-s)"/>
+<path d="M 797 674 h 41" fill="none" stroke="#42596d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-s)"/>
+<text x="40" y="882" font-size="27" font-weight="700" fill="#172b40" text-anchor="start">MuJoCo 외력 시험</text>
+<text x="289" y="881" font-size="21" font-weight="400" fill="#466075" text-anchor="start">같은 156개 파지에 같은 외력을 적용하고, 방법별 첫 시도만 집계</text>
+<rect x="40" y="908" width="572" height="98" rx="8" fill="#eef5fb" stroke="#24628c" stroke-width="1.6"/>
+<text x="59" y="949" font-size="23" font-weight="700" fill="#24628c" text-anchor="start">원본 Net1</text>
+<text x="495" y="950" font-size="33" font-weight="700" fill="#24628c" text-anchor="end">117 / 156</text>
+<text x="587" y="949" font-size="20" font-weight="700" fill="#24628c" text-anchor="end">75.0%</text>
+<rect x="638" y="908" width="572" height="98" rx="8" fill="#f6f2fb" stroke="#624a90" stroke-width="1.6"/>
+<text x="657" y="949" font-size="23" font-weight="700" fill="#624a90" text-anchor="start">접촉 위치를 미리 보는 Net1</text>
+<text x="1093" y="950" font-size="33" font-weight="700" fill="#624a90" text-anchor="end">118 / 156</text>
+<text x="1185" y="949" font-size="20" font-weight="700" fill="#624a90" text-anchor="end">75.6%</text>
+<text x="59" y="986" font-size="20" font-weight="400" fill="#24628c" text-anchor="start">원본 기준선 대비 +47건 (+30.1%p)</text>
+<text x="657" y="986" font-size="20" font-weight="400" fill="#624a90" text-anchor="start">원본 기준선 대비 +48건 (+30.8%p)</text>
+</g>
+</svg>
