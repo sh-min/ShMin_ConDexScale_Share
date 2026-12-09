@@ -1,0 +1,672 @@
+{
+  "observation": {
+    "phase": "open_start",
+    "event_st_s": 24.87,
+    "event_t_s": 25.453,
+    "frame_st_s": 24.87,
+    "frame_t_s": 25.4531,
+    "contact_st_s": 24.87,
+    "contact_t_s": 25.4512,
+    "hinge_angle_rad": 0.06263,
+    "part_poses": {
+      "base": {
+        "position_world_m": [
+          -0.46020000000000005,
+          -0.0334,
+          0.8868
+        ],
+        "orientation_world_xyzw": [
+          -0.002839997006644733,
+          -0.046719950757197856,
+          0.7480592115460066,
+          0.6619793022741832
+        ],
+        "component_scale": 0.4
+      },
+      "lid": {
+        "position_world_m": [
+          -0.4679,
+          -0.0209,
+          0.9698000000000001
+        ],
+        "orientation_world_xyzw": [
+          0.06743013129333647,
+          0.020580040071435036,
+          -0.6601912854597034,
+          0.7477814560066904
+        ],
+        "component_scale": 0.4
+      },
+      "pedestal": {
+        "position_world_m": [
+          -0.43200000000000005,
+          -0.0,
+          0.748
+        ],
+        "orientation_world_xyzw": [
+          -0.0,
+          0.0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "component_scale": 0.4
+      }
+    },
+    "samples": [
+      {
+        "contact_row": 0,
+        "part": "base",
+        "hand": "right",
+        "segment": "thumb_03",
+        "position_world_m": [
+          -0.4643,
+          -0.153,
+          0.9183
+        ],
+        "position_part_m": [
+          -0.11624,
+          0.016,
+          0.039520000000000007
+        ],
+        "normal_world": [
+          -0.9900821093779238,
+          -0.11929784430742987,
+          -0.07419865924234113
+        ],
+        "fn_N": 1.575,
+        "ft_N": 2.489,
+        "local_to_world_error_m": 8.114124238351344e-05
+      },
+      {
+        "contact_row": 1,
+        "part": "base",
+        "hand": "right",
+        "segment": "thumb_03",
+        "position_world_m": [
+          -0.4651,
+          -0.1472,
+          0.919
+        ],
+        "position_part_m": [
+          -0.11036,
+          0.016,
+          0.039880000000000006
+        ],
+        "normal_world": [
+          -0.9900821093779238,
+          -0.11929784430742987,
+          -0.07419865924234113
+        ],
+        "fn_N": 4.113,
+        "ft_N": 1.566,
+        "local_to_world_error_m": 9.858346047580915e-05
+      },
+      {
+        "contact_row": 2,
+        "part": "base",
+        "hand": "right",
+        "segment": "thumb_03",
+        "position_world_m": [
+          -0.4658,
+          -0.1414,
+          0.9197
+        ],
+        "position_part_m": [
+          -0.10448,
+          0.016,
+          0.040240000000000005
+        ],
+        "normal_world": [
+          -0.9900821093779238,
+          -0.11929784430742987,
+          -0.07419865924234113
+        ],
+        "fn_N": 6.168,
+        "ft_N": 5.41,
+        "local_to_world_error_m": 8.086592296364366e-05
+      },
+      {
+        "contact_row": 3,
+        "part": "base",
+        "hand": "right",
+        "segment": "index_03",
+        "position_world_m": [
+          -0.4336,
+          -0.1519,
+          0.9377
+        ],
+        "position_part_m": [
+          -0.11776,
+          -0.015960000000000002,
+          0.05676
+        ],
+        "normal_world": [
+          0.8635274476561425,
+          -0.5037160108678622,
+          0.024300772412326883
+        ],
+        "fn_N": 1.381,
+        "ft_N": 0.674,
+        "local_to_world_error_m": 1.2662757408725743e-05
+      },
+      {
+        "contact_row": 4,
+        "part": "base",
+        "hand": "right",
+        "segment": "middle_02",
+        "position_world_m": [
+          -0.4343,
+          -0.1521,
+          0.9235
+        ],
+        "position_part_m": [
+          -0.11872,
+          -0.014240000000000001,
+          0.04268
+        ],
+        "normal_world": [
+          0.7799949885482979,
+          -0.6256959799162435,
+          0.010599931895656355
+        ],
+        "fn_N": 1.777,
+        "ft_N": 1.548,
+        "local_to_world_error_m": 5.9250826879723035e-05
+      },
+      {
+        "contact_row": 5,
+        "part": "base",
+        "hand": "right",
+        "segment": "middle_03",
+        "position_world_m": [
+          -0.4333,
+          -0.1436,
+          0.9208
+        ],
+        "position_part_m": [
+          -0.11059999999999999,
+          -0.016,
+          0.03932
+        ],
+        "normal_world": [
+          0.9900821093779238,
+          0.11929784430742987,
+          0.07419865924234113
+        ],
+        "fn_N": 1.48,
+        "ft_N": 0.451,
+        "local_to_world_error_m": 7.608762527045617e-05
+      },
+      {
+        "contact_row": 6,
+        "part": "base",
+        "hand": "right",
+        "segment": "ring_03",
+        "position_world_m": [
+          -0.43170000000000003,
+          -0.15,
+          0.909
+        ],
+        "position_part_m": [
+          -0.11776,
+          -0.016,
+          0.02788
+        ],
+        "normal_world": [
+          0.8635274476561425,
+          -0.5037160108678622,
+          0.024300772412326883
+        ],
+        "fn_N": 1.543,
+        "ft_N": 0.361,
+        "local_to_world_error_m": 6.781437450089267e-05
+      },
+      {
+        "contact_row": 7,
+        "part": "base",
+        "hand": "right",
+        "segment": "pinky_03",
+        "position_world_m": [
+          -0.4439,
+          -0.1514,
+          0.9035
+        ],
+        "position_part_m": [
+          -0.11796,
+          -0.0032400000000000003,
+          0.02336
+        ],
+        "normal_world": [
+          0.12370570234577748,
+          -0.9906456648644072,
+          -0.05760265525559242
+        ],
+        "fn_N": 2.382,
+        "ft_N": 2.23,
+        "local_to_world_error_m": 6.45779958512957e-05
+      },
+      {
+        "contact_row": 8,
+        "part": "lid",
+        "hand": "left",
+        "segment": "thumb_03",
+        "position_world_m": [
+          -0.49100000000000005,
+          0.029900000000000003,
+          1.0070000000000001
+        ],
+        "position_part_m": [
+          -0.0574,
+          -0.01408,
+          0.03168
+        ],
+        "normal_world": [
+          -0.9900821093779238,
+          -0.11929784430742987,
+          -0.07419865924234113
+        ],
+        "fn_N": 11.387,
+        "ft_N": 5.213,
+        "local_to_world_error_m": 1.975344451358644e-05
+      },
+      {
+        "contact_row": 9,
+        "part": "lid",
+        "hand": "left",
+        "segment": "thumb_03",
+        "position_world_m": [
+          -0.49100000000000005,
+          0.029900000000000003,
+          1.0070000000000001
+        ],
+        "position_part_m": [
+          -0.0574,
+          -0.01408,
+          0.03168
+        ],
+        "normal_world": [
+          -0.7419678289723884,
+          -0.17359247319353996,
+          0.647571921890187
+        ],
+        "fn_N": 6.163,
+        "ft_N": 12.326,
+        "local_to_world_error_m": 1.975344451358644e-05
+      }
+    ],
+    "groups": {
+      "right_base": {
+        "sample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "representative_index": 1,
+        "centroid_world_m": [
+          -0.4531369214946863,
+          -0.14708027817229052,
+          0.9183804446838729
+        ],
+        "opposing_pair": {
+          "sample_indices": [
+            1,
+            5
+          ],
+          "midpoint_world_m": [
+            -0.44920000000000004,
+            -0.1454,
+            0.9198999999999999
+          ],
+          "axis_world": [
+            0.992085004382948,
+            0.11231150993014483,
+            0.05615575496506982
+          ],
+          "width_m": 0.032053704934063385,
+          "min_alignment_cos": 0.9998108165744044
+        }
+      },
+      "left_lid": {
+        "sample_indices": [
+          8,
+          9
+        ],
+        "representative_index": 8,
+        "centroid_world_m": [
+          -0.49100000000000005,
+          0.0299,
+          1.0070000000000001
+        ],
+        "opposing_pair": null
+      }
+    }
+  },
+  "registration": {
+    "rule": "Superimpose S2 base link origin and axes on free_box_lid opening pose. Keep S2 scene lengths.",
+    "vr_world_to_robot_world_xyzw": [
+      -0.02979259056184686,
+      0.07555061533010292,
+      -0.7474711038625138,
+      0.6593113490312541
+    ],
+    "vr_world_to_robot_world_translation_m": [
+      -0.15436521193837296,
+      -0.3943205561461878,
+      -0.33053659249297185
+    ],
+    "contact_distance_scale": 1.0,
+    "max_input_reconstruction_error_m": 9.858346047580915e-05
+  },
+  "arm_layout_source": "overjs94/scale-aware-contact-transfer@9f42d939c031835cecb5735c0a935d27bb62f29f",
+  "jaw_geometry_source": "google-deepmind/mujoco_menagerie@370c43965323c0944b433b202aac5058b5f907a9/robotiq_2f85",
+  "position_tolerance_m": 0.001,
+  "direction_tolerance_deg": 2.0,
+  "status": "endpoint_clear",
+  "network_inference_executed": true,
+  "endpoint_check": {
+    "passed": true,
+    "violation_count": 0,
+    "violations": [],
+    "cross_arm_violations": [],
+    "arms": {
+      "right_base": {
+        "passed": true,
+        "violations": [],
+        "violation_count": 0,
+        "pad_face_gaps_m": {
+          "left": 0.0,
+          "right": 0.0
+        }
+      },
+      "left_lid": {
+        "passed": true,
+        "violations": [],
+        "violation_count": 0,
+        "pad_face_gaps_m": {
+          "left": 0.0,
+          "right": 0.0
+        }
+      }
+    },
+    "pad_skin_tolerance_m": 0.001,
+    "pad_contact_tolerance_m": 0.001,
+    "scope": "Single endpoint. True S2 base/lid triangles, Panda collision links 0-7, native Robotiq collision links and pad boxes, triangulated raised stand. Checks robot-object and between the two robots. Excludes robot self-collision, floor, VR pedestal, approach path and loads."
+  },
+  "arms": {
+    "right_base": {
+      "physical_arm": "arm0",
+      "base_xyz_m": [
+        -0.55,
+        -0.45,
+        0.0
+      ],
+      "base_yaw_rad": 0.6857295109062862,
+      "jaw_test": {
+        "pads_robot_world_m": [
+          [
+            -0.10356855309677676,
+            -0.016000008210539818,
+            0.6048330662463288
+          ],
+          [
+            -0.10356855613795972,
+            0.015999990674306065,
+            0.6048330665123979
+          ]
+        ],
+        "width_m": 0.031999998884846025,
+        "axis_robot_world": [
+          -9.503697075693529e-08,
+          0.9999999999999954,
+          8.314658279647941e-09
+        ],
+        "midpoint_robot_world_m": [
+          -0.10356855461736825,
+          -8.768116876653465e-09,
+          0.6048330663793633
+        ],
+        "worst_normal_error_deg": 0.0,
+        "reasons": [],
+        "source": "exact_Net2_anchor_and_first_mesh_opposing_face",
+        "learned_point_indices": [
+          105
+        ],
+        "first_anchor_part_m": [
+          -0.10577456653118131,
+          -0.016000008210539814,
+          0.02069294825196267
+        ],
+        "opposing_point_part_m": [
+          -0.10577456958398111,
+          0.015999990674306068,
+          0.02069294825196267
+        ],
+        "opposing_face_index": 93,
+        "learned_triplet_slots": [
+          2
+        ],
+        "selected_ik": {
+          "passed": true,
+          "reason": "within_tolerance",
+          "pos_err_m": 3.522963465463043e-14,
+          "approach_err_deg": 0.0,
+          "min_joint_margin_rad": 0.25904849529140783,
+          "q_rad": [
+            -0.1695236800494979,
+            0.1438068350414369,
+            0.5204893452857688,
+            -2.2017557523557194,
+            -2.638251504708592,
+            1.2091670502193874,
+            0.01748763636203217
+          ],
+          "actual_tcp_m": [
+            -0.10356855461739088,
+            -8.768134132741729e-09,
+            0.6048330663793425
+          ],
+          "actual_approach": [
+            0.5938583976111442,
+            4.974886175623872e-08,
+            0.8045695765977745
+          ],
+          "tool_profile": {
+            "type": "robotiq_2f85",
+            "requested_opening_m": 0.031999998884846025,
+            "max_opening_m": 0.085,
+            "actual_opening_m": 0.03199999888484606,
+            "max_abs_loop_or_width_residual": 3.469446951953614e-17,
+            "native_joint_qpos_rad": [
+              0.5106160178841199,
+              0.0,
+              0.5098678379481898,
+              -0.48965916315678654,
+              0.5106160178841199,
+              0.0,
+              0.5098678379481898,
+              -0.4896591631567869
+            ],
+            "flange_to_tcp_m": [
+              3.6799042000400975e-18,
+              3.679904200040098e-18,
+              0.15377507039733598
+            ],
+            "flange_to_tcp_rotation": [
+              [
+                0.7071067811865477,
+                0.7071067811865475,
+                1.128734429064882e-16
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865477,
+                1.1287344290648826e-16
+              ],
+              [
+                0.0,
+                -1.5962715379010087e-16,
+                1.0
+              ]
+            ]
+          },
+          "jaw_axis_err_deg": 0.0,
+          "actual_jaw_axis": [
+            -9.50370339835596e-08,
+            0.9999999999999956,
+            8.3146059099904e-09
+          ],
+          "ik_search_stage": "preferred_clearance",
+          "ik_seeds_tried": 1,
+          "ik_seeds_by_stage": {
+            "preferred_clearance": 1,
+            "physical_limits": 0
+          },
+          "preferred_joint_clearance_deg": 5.0,
+          "preferred_clearance_met": true
+        },
+        "approach_offset_deg": 0,
+        "pad_order_sign": 1
+      }
+    },
+    "left_lid": {
+      "physical_arm": "arm2",
+      "base_xyz_m": [
+        0.1,
+        0.5,
+        0.4
+      ],
+      "base_yaw_rad": -1.750649826587375,
+      "jaw_test": {
+        "pads_robot_world_m": [
+          [
+            0.09797025084511347,
+            -0.012989137190723029,
+            0.6849268997699965
+          ],
+          [
+            0.07397753449504317,
+            -0.012989179931380856,
+            0.6855180117475936
+          ]
+        ],
+        "width_m": 0.023999996900558474,
+        "axis_robot_world": [
+          -0.9996966436904831,
+          -1.7808609727856464e-06,
+          0.02462966891397127
+        ],
+        "midpoint_robot_world_m": [
+          0.08597389267007832,
+          -0.012989158561051942,
+          0.6852224557587951
+        ],
+        "worst_normal_error_deg": 1.2074182697257333e-06,
+        "reasons": [],
+        "source": "exact_Net2_anchor_and_first_mesh_opposing_face",
+        "learned_point_indices": [
+          1315
+        ],
+        "first_anchor_part_m": [
+          -0.07199999690055847,
+          0.013010047376155855,
+          0.031283110380172716
+        ],
+        "opposing_point_part_m": [
+          -0.048,
+          0.013010047376155855,
+          0.031283110380172716
+        ],
+        "opposing_face_index": 25,
+        "learned_triplet_slots": [
+          2
+        ],
+        "selected_ik": {
+          "passed": true,
+          "reason": "within_tolerance",
+          "pos_err_m": 2.4154350060859076e-13,
+          "approach_err_deg": 0.0,
+          "min_joint_margin_rad": 0.8983426035090329,
+          "q_rad": [
+            -0.024489832818798834,
+            -0.11013293555105053,
+            0.18191364890052042,
+            -2.173457396490967,
+            -0.005385876502958568,
+            2.0657140924102566,
+            0.7644509255617928
+          ],
+          "actual_tcp_m": [
+            0.08597389267006016,
+            -0.012989158560868134,
+            0.6852224557586395
+          ],
+          "actual_approach": [
+            -0.024629668887144678,
+            -1.378341093033255e-05,
+            -0.9996966435977103
+          ],
+          "tool_profile": {
+            "type": "robotiq_2f85",
+            "requested_opening_m": 0.023999996900558474,
+            "max_opening_m": 0.085,
+            "actual_opening_m": 0.023999996900559227,
+            "max_abs_loop_or_width_residual": 1.7486012637846216e-15,
+            "native_joint_qpos_rad": [
+              0.5796677000194927,
+              0.0,
+              0.5790735074942628,
+              -0.5561409258876693,
+              0.5796677000194927,
+              0.0,
+              0.5790735074942647,
+              -0.5561409258876535
+            ],
+            "flange_to_tcp_m": [
+              -1.9503492260212516e-16,
+              -2.0239473100220544e-16,
+              0.15436612894261792
+            ],
+            "flange_to_tcp_rotation": [
+              [
+                0.7071067811865477,
+                0.7071067811865475,
+                -6.243985952453465e-15
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865477,
+                -6.243985952453468e-15
+              ],
+              [
+                0.0,
+                8.83032961722678e-15,
+                1.0
+              ]
+            ]
+          },
+          "jaw_axis_err_deg": 8.537736462515939e-07,
+          "actual_jaw_axis": [
+            -0.9996966436904826,
+            -1.7808608917976199e-06,
+            0.024629668913984125
+          ],
+          "ik_search_stage": "preferred_clearance",
+          "ik_seeds_tried": 1,
+          "ik_seeds_by_stage": {
+            "preferred_clearance": 1,
+            "physical_limits": 0
+          },
+          "preferred_joint_clearance_deg": 5.0,
+          "preferred_clearance_met": true
+        },
+        "approach_offset_deg": 0,
+        "pad_order_sign": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,1182 @@
+{
+  "source_two_gripper_plan": "opening_plan.json",
+  "source_two_gripper_plan_sha256": "c30d06464d6c32c1ad9873a07d56df923cfc72305be94dbc72c97f8d985e8109",
+  "frame": "registered robot world, meters",
+  "selection": {
+    "contact_source": "Synthesized point on the S2 CAD underside. The VR trajectory supplies the gripper contacts and opening motion. The separate free_box_lid task supplies the physical point arm, tool, mount and nominal preload.",
+    "method": "Use the open_start base+lid CoM and right-base jaw midpoint. Mirror that midpoint across the horizontal CoM for equal nominal vertical reactions. Clip the mirrored point along the same line to the planar underside footprint inset by one sphere radius; verify on original S2 triangles.",
+    "assumptions": "Simple two-vertical-force balance at open_start. Ignores gripper moments, tilt/friction, force from the moving lid gripper, transient loads and contact compliance. Force sharing in replay must be measured.",
+    "mass_source": "S2 scenario masses and uniform-density part CAD centroids, identical to s2_opening_physics.py",
+    "part_masses_kg": {
+      "base": 1.0,
+      "lid": 0.1
+    },
+    "part_com_world_m": {
+      "base": [
+        0.014034848270997961,
+        -1.963518957354782e-09,
+        0.6022175517565886
+      ],
+      "lid": [
+        0.02972760275738643,
+        2.0430190470394986e-05,
+        0.6604850078355975
+      ]
+    },
+    "combined_com_world_m": [
+      0.015461462315215094,
+      1.8555050255292215e-06,
+      0.6075145932183167
+    ],
+    "right_base_grasp_world_m": [
+      -0.10356855461736825,
+      -8.768116876653465e-09,
+      0.6048330663793633
+    ],
+    "unconstrained_equal_load_xy_m": [
+      0.13449147924779845,
+      3.7197781679350965e-06
+    ],
+    "bottom_triangle_index_in_loaded_mesh": 16,
+    "contact_part_m": [
+      0.09299999999963518,
+      3.064387151693547e-06,
+      0.0
+    ],
+    "edge_clearance_m": 0.024999999999999994,
+    "nominal_point_vertical_load_fraction": 0.606631614572792
+  },
+  "support": {
+    "physical_arm": "arm1",
+    "group_id": "base_support",
+    "tool": "P",
+    "base_xyz_m": [
+      0.45,
+      -0.55,
+      0
+    ],
+    "base_yaw_rad": 2.256525837701183,
+    "q_rad": [
+      -2.2375346175110615,
+      -1.5764246341491974,
+      1.6444010638817093,
+      -1.628104319858652,
+      -1.4735269521612948,
+      1.5013036212079602,
+      0.4453118237913644
+    ],
+    "contact_world_m": [
+      0.09264610692216889,
+      3.0643871516939617e-06,
+      0.5668945159244997
+    ],
+    "actual_tcp_world_m": [
+      0.0926461067360556,
+      3.064678950332316e-06,
+      0.5668945158285844
+    ],
+    "sphere_center_world_m": [
+      0.09046721309347175,
+      3.064811736959408e-06,
+      0.5419896483827555
+    ],
+    "sphere_radius_m": 0.025,
+    "inward_world": [
+      0.08715574274765814,
+      7.140375446437238e-18,
+      0.9961946980917454
+    ],
+    "outward_world": [
+      -0.08715574274765814,
+      -7.140375446437238e-18,
+      -0.9961946980917454
+    ],
+    "flange_position_world_m": [
+      0.0782654086950022,
+      3.065555342071122e-06,
+      0.40252239068611373
+    ],
+    "flange_orientation_world_xyzw": [
+      0.03635875339842566,
+      0.02409755453847231,
+      0.8327523014864001,
+      0.5519247714006698
+    ],
+    "nominal_flange_to_tcp_m": 0.165,
+    "reference_contact_preload_m": 0.0002,
+    "schedule": {
+      "mode": "hold this single joint configuration throughout opening and hold",
+      "t_s": [
+        0.0,
+        1.538999999999998
+      ]
+    },
+    "ik": {
+      "passed": true,
+      "reason": "within_tolerance",
+      "pos_err_m": 3.5914390251646857e-10,
+      "approach_err_deg": 0.0,
+      "min_joint_margin_rad": 0.1863753658508025,
+      "q_rad": [
+        -2.2375346175110615,
+        -1.5764246341491974,
+        1.6444010638817093,
+        -1.628104319858652,
+        -1.4735269521612948,
+        1.5013036212079602,
+        0.4453118237913644
+      ],
+      "actual_tcp_m": [
+        0.0926461067360556,
+        3.064678950332316e-06,
+        0.5668945158285844
+      ],
+      "actual_approach": [
+        0.08715574570335388,
+        -5.311465083671227e-09,
+        0.9961946978331556
+      ],
+      "tool_profile": {
+        "type": "spherical_tip",
+        "flange_to_tcp_m": [
+          0.0,
+          0.0,
+          0.165
+        ],
+        "flange_to_tcp_rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "ik_search_stage": "preferred_clearance",
+      "ik_seeds_tried": 1,
+      "ik_seeds_by_stage": {
+        "preferred_clearance": 1,
+        "physical_limits": 0
+      },
+      "preferred_joint_clearance_deg": 5.0,
+      "preferred_clearance_met": true
+    }
+  },
+  "summary": {
+    "passed": true,
+    "sample_count": 54,
+    "clear_count": 54,
+    "signed_sphere_base_gap_m": 1.1177107850368628e-10,
+    "intended_touch_tolerance_m": 0.00025,
+    "point_arm_structure_to_base": {
+      "gap_m": 0.025000000063110817,
+      "pair": [
+        "arm1/extension",
+        "base"
+      ]
+    },
+    "point_arm_to_right_base_gripper_arm": {
+      "gap_m": 0.16041566789984257,
+      "pair": [
+        "arm1/link7",
+        "right_base/base"
+      ]
+    },
+    "point_arm_to_floor_excluding_mount_m": 0.14099593031406404,
+    "nonadjacent_point_arm_self_clearance": {
+      "gap_m": 0.02183785547427667,
+      "pair": [
+        "arm1/link5",
+        "arm1/link7"
+      ]
+    },
+    "min_point_arm_to_left_lid_gripper_arm_m": 0.09940010190671275,
+    "min_point_arm_to_lid_m": 0.08679539833537661
+  },
+  "scope": "Nominal FK at recorded samples. Native Panda link 0\u20137 STL and 96-sided URDF shaft versus original S2 mesh triangles and both complete gripper arms (including pads and raised stand). Exact sphere center to closest triangle minus radius. Checks all nonadjacent point-arm link pairs, shaft against links 0\u20136 and sphere against links 0\u20137. Floor check excludes mounted link 0. Does not test the two gripper arms for self-collision, approach, between-sample sweeps, deflected dynamic poses or controller forces.",
+  "samples": [
+    {
+      "t_s": 0.0,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.08679539833537661,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.09940010190671275,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.02699999999999747,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09022319638755535,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.10291586497999716,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.053999999999998494,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09146896220474035,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1042049932374981,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.08399999999999963,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.0928553028730987,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1056469680035895,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.11100000000000065,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09427852142749449,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.10713557293332499,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.14099999999999824,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09554688183492935,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.10846943626481165,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.14699999999999847,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09593462518425061,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.10887858921834301,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/right_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.2099999999999973,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.09860307437874091,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.11158456339671288,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.24899999999999878,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.10469290582790877,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1173607657465667,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.2759999999999998,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.10842215811045142,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.12099115964339349,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.30299999999999727,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.11097978500825006,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.12349357939136271,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.3329999999999984,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.11463362424359025,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.12706523183829646,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.35999999999999943,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.11760898080988971,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.12998389977114816,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.38700000000000045,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.12171630531329644,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1341087885767349,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.41699999999999804,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1281567891301711,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1408398932912813,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.44399999999999906,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.13405274438836579,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1473302512152562,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.4710000000000001,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.14057832064737721,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1549625494777028,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.49799999999999756,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.14602508226125854,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.16178722482042096,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.5249999999999986,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.150253709007116,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.16744969693545642,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.5519999999999996,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.15422808126468315,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1731431815850577,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.5820000000000007,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.15843688665091368,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.17968794391559137,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.6089999999999982,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.16171910706769332,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.18529103162611998,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.6359999999999992,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.16500914983429965,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.19153566024778085,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.6660000000000004,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.16668285195375923,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.1950518723819029,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.6929999999999978,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.16802902923913668,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.19810907993870314,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.7199999999999989,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1694416507200162,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2016095188195418,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.7289999999999992,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1699005996343586,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2028288613941806,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.7680000000000007,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17076043892447162,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2052515596632694,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.843,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17386114705432365,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.21683743561249935,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.8729999999999976,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17480841866127814,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2233265699872546,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.8999999999999986,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17507841077509162,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2271776594494667,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.9269999999999996,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17513060201901345,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2295973772945976,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.9570000000000007,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17513433919849578,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2329507135798288,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 0.9839999999999982,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17514289953327813,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.23670703503653065,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.0109999999999992,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17515558773460213,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2402621363717011,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.0410000000000004,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17517349653404282,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.24390967665171334,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.0679999999999978,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17519217664654455,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2469155198244928,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.0949999999999989,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1752169477481135,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.25021060392502487,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.1219999999999999,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17523536424247282,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.25232967337950674,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.1519999999999975,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17526505679213966,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.25534157627553117,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.1789999999999985,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17530242865141946,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.25862927564460314,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.2059999999999995,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17533411268315208,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.26109974334575314,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.2360000000000007,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17536157944810424,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.26306080997498515,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.2629999999999981,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17539508502941226,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.26526954337291153,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.2899999999999991,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17542554309404051,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2671317239401039,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.3049999999999997,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17544129066931213,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.268047469226824,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.3230000000000004,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1754619567833501,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.26920568082848767,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.3379999999999974,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.1754776924281168,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27005697695363123,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.4009999999999998,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.17554015267954404,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.2732088457387389,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.4279999999999973,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.175596502859098,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27578948934896297,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.4549999999999983,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.175596502859098,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27578948934896297,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.4819999999999993,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.175596502859098,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27578948934896297,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.5120000000000005,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.175596502859098,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27578948934896297,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    },
+    {
+      "t_s": 1.538999999999998,
+      "passed": true,
+      "lid": {
+        "gap_m": 0.175596502859098,
+        "pair": [
+          "arm1/sphere",
+          "lid"
+        ]
+      },
+      "left_lid_gripper_arm": {
+        "gap_m": 0.27578948934896297,
+        "pair": [
+          "arm1/sphere",
+          "left_lid/left_pad1"
+        ]
+      }
+    }
+  ],
+  "gripper_predictions_sha256": "4d40b9b22a5a3c90621c27887535c2399b5fc0b86e228d0228589168a2b15c07",
+  "support_target_source": "S2 CAD underside and assembly center of mass"
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1080" viewBox="0 0 1400 1080" font-family="Noto Sans CJK KR, sans-serif" xml:lang="ko"><title>S2 상자 열기에서 두 그리퍼와 밑면 팁을 배치하는 과정</title><desc>사전 학습된 Net1과 Net2가 그리퍼에 사용할 접촉점을 제안한다. 반대편 패드와 구형 팁의 밑면 지지점은 메시에서 계산하며, 시연 궤적을 사용해 로봇 자세와 동역학을 검증한다.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#657f88"/></marker></defs><rect width="1400" height="1080" fill="#ffffff"/>
+<text x="58" y="67" font-size="46" fill="#162d39" font-weight="700" text-anchor="start">S2 상자 열기</text>
+<text x="362" y="65" font-size="31" fill="#47606b" font-weight="500" text-anchor="start">두 그리퍼의 접촉점 예측과 구형 팁의 밑면 지지</text>
+<line x1="58" y1="101" x2="1342" y2="101" stroke="#c4d1d4" stroke-width="2"/>
+<rect x="58" y="129" width="670" height="113" rx="12" fill="#f5f8fa" stroke="#c4d1d4" stroke-width="2"/>
+<text x="83" y="168" font-size="27" fill="#162d39" font-weight="700" text-anchor="start">S2 시연에서 가져오는 입력</text>
+<text x="83" y="204" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">오른손과 몸통, 왼손과 뚜껑을 각각 처리합니다.</text>
+<text x="83" y="234" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">손가락 접촉 기록과 각 부품의 메시를 사용합니다.</text>
+<rect x="854" y="129" width="488" height="113" rx="12" fill="#e8f4f0" stroke="#97cabe" stroke-width="2"/>
+<text x="879" y="168" font-size="27" fill="#14685f" font-weight="700" text-anchor="start">Dexonomy Shadow 사전 학습</text>
+<text x="879" y="204" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">저장한 Net1과 Net2의 가중치를</text>
+<text x="879" y="234" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">S2 추론에 그대로 사용합니다.</text>
+<path d="M393 242 V273" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1098 242 V259 H634 V273" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="58" y="276" width="670" height="208" rx="12" fill="#e8f4f0" stroke="#95c7ba" stroke-width="2"/>
+<text x="83" y="321" font-size="30" fill="#14685f" font-weight="700" text-anchor="start">Net1</text>
+<text x="200" y="321" font-size="24" fill="#162d39" font-weight="500" text-anchor="start">관측한 손가락을 세 그룹으로 묶습니다.</text>
+<line x1="83" y1="349" x2="703" y2="349" stroke="#bddbd2" stroke-width="1.5"/>
+<text x="83" y="395" font-size="30" fill="#14685f" font-weight="700" text-anchor="start">Net2</text>
+<text x="200" y="392" font-size="24" fill="#162d39" font-weight="500" text-anchor="start">그룹마다 부품 표면점 하나를 예측합니다.</text>
+<text x="200" y="435" font-size="21" fill="#47606b" font-weight="400" text-anchor="start">앞 그룹에서 고른 점이 다음 점의 입력이 됩니다.</text>
+<path d="M393 484 V520" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="58" y="523" width="670" height="118" rx="12" fill="#eef3f9" stroke="#a4b7cb" stroke-width="2"/>
+<text x="83" y="562" font-size="27" fill="#294a70" font-weight="700" text-anchor="start">로봇에 배치할 수 있는 후보에서 선택</text>
+<text x="83" y="598" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">몸통은 표면점 #105, 뚜껑은 표면점 #1315를 사용합니다.</text>
+<text x="83" y="628" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">--underside-tip은 저장된 이 두 그리퍼 자세를 재사용합니다.</text>
+<rect x="854" y="523" width="488" height="118" rx="12" fill="#fff2e1" stroke="#ddb88b" stroke-width="2"/>
+<text x="879" y="562" font-size="27" fill="#934e12" font-weight="700" text-anchor="start">S2 상자의 메시와 질량</text>
+<text x="879" y="598" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">몸통과 뚜껑의 합산 무게중심,</text>
+<text x="879" y="628" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">몸통 밑면의 범위를 구합니다.</text>
+<path d="M393 641 V684" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1098 641 V684" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="58" y="687" width="670" height="124" rx="12" fill="#fff2e1" stroke="#ddb88b" stroke-width="2"/>
+<text x="83" y="726" font-size="27" fill="#934e12" font-weight="700" text-anchor="start">몸통·뚜껑을 잡는 그리퍼 2개</text>
+<text x="83" y="762" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">한쪽 패드는 Net2가 고른 표면점에 둡니다.</text>
+<text x="83" y="792" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">반대쪽 패드는 메시에서 마주 보는 면에 둡니다.</text>
+<rect x="854" y="687" width="488" height="124" rx="12" fill="#fff2e1" stroke="#ddb88b" stroke-width="2"/>
+<text x="879" y="726" font-size="27" fill="#934e12" font-weight="700" text-anchor="start">밑면을 받치는 구형 팁 1개</text>
+<text x="879" y="762" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">무게중심을 기준으로 몸통 파지 위치의</text>
+<text x="879" y="792" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">반대편에 있는 밑면에서 지지점을 정합니다.</text>
+<path d="M728 750 H851" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="791" y="731" font-size="16" fill="#47606b" font-weight="500" text-anchor="middle">몸통 파지 위치</text>
+<path d="M393 811 V847" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1098 811 V847 H393" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M393 847 V889" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="58" y="892" width="670" height="132" rx="12" fill="#eef3f9" stroke="#a4b7cb" stroke-width="2"/>
+<text x="83" y="931" font-size="27" fill="#294a70" font-weight="700" text-anchor="start">세 팔의 자세와 간섭 검사</text>
+<text x="83" y="967" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">시연의 뚜껑 열림각을 따라가는 두 그리퍼와 밑면 팁을</text>
+<text x="83" y="997" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">함께 놓고, 역기구학과 충돌 조건을 확인합니다.</text>
+<rect x="854" y="892" width="488" height="132" rx="12" fill="#eef3f9" stroke="#a4b7cb" stroke-width="2"/>
+<text x="879" y="931" font-size="27" fill="#294a70" font-weight="700" text-anchor="start">MuJoCo 접촉 실험</text>
+<text x="879" y="967" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">자유롭게 움직이는 몸통과 수동 경첩에서</text>
+<text x="879" y="997" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">열림각, 몸통 이동·회전, 접촉력을 측정합니다.</text>
+<path d="M728 958 H851" fill="none" stroke="#657f88" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="791" y="936" font-size="17" fill="#47606b" font-weight="500" text-anchor="middle">배치 통과</text>
+<text x="854" y="306" font-size="21" fill="#14685f" font-weight="700" text-anchor="start">표면점이 만들어지는 범위</text>
+<text x="854" y="344" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">Net2는 관측된 손가락 접촉 주변에서</text>
+<text x="854" y="378" font-size="22" fill="#47606b" font-weight="400" text-anchor="start">각 그룹의 표면점을 선택합니다.</text>
+<text x="854" y="429" font-size="21" fill="#47606b" font-weight="400" text-anchor="start">이 시연에서 몸통 밑면의 349개 표면점 중</text>
+<text x="854" y="463" font-size="21" fill="#47606b" font-weight="400" text-anchor="start">선택 가능한 점은 0개였습니다.</text>
+</svg>
