@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="figtitle figdesc" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1256" height="967" viewBox="0 0 1256 967" role="img">
+  <title id="figtitle">접촉 예측에서 로봇 실행까지. 논문 v4, 참고 GitHub와 우리 베이스라인의 단계별 비교</title>
+  <desc id="figdesc">세 열을 각각 위에서 아래로 읽는다. 논문은 양손 입력, 외력 여유도 보정, 목표 크기와 도구 배정, 접촉 전환을 포함한 궤적 최적화를 제안한다. 참고 Git은 주어진 기능 그룹부터 물리 계획을 수행한다. 우리 코드는 기존 Net1과 Net2, CAD 기반 파지, 고정 도구, 시연 궤적을 따르는 역기구학과 접촉 재생을 연결한다.</desc>
+  <rect x="0" y="0" width="1256" height="967" fill="#ffffff" rx="0" />
+  <text x="32" y="62" fill="#172b3b" font-size="43" font-weight="700">접촉 예측에서 로봇 실행까지</text>
+  <text x="33" y="105" fill="#415767" font-size="22" font-weight="400">각 열은 위에서 아래로 이어집니다. 같은 행에서 세 방법이 무엇을 계산하는지 비교할 수 있습니다.</text>
+  <g id="method-1">
+    <rect x="164" y="137" width="344" height="85" fill="#2b4870" rx="12" />
+    <text x="180" y="174" fill="#ffffff" font-size="28" font-weight="700">논문 v4</text>
+    <text x="180" y="204" fill="#ffffff" font-size="19" font-weight="400">제안한 방법</text>
+    <g id="method-1-stage-1">
+      <rect x="164" y="244" width="344" height="142" fill="#f1f5fb" rx="11" stroke="#ced9e7" />
+      <text x="179" y="284" fill="#2b4870" font-size="22" font-weight="700">양손 공유 PRN → CAN</text>
+      <text x="179" y="325" fill="#172b3b" font-size="19" font-weight="400">양손의 손 부위를 묶고</text>
+      <text x="179" y="355" fill="#172b3b" font-size="19" font-weight="400">그룹마다 표면점을 제안</text>
+      <path d="M336.0 389v19m-6 -6 6 6 6 -6" fill="none" stroke="#2b4870" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-1-stage-2">
+      <rect x="164" y="418" width="344" height="142" fill="#f1f5fb" rx="11" stroke="#ced9e7" />
+      <text x="179" y="458" fill="#2b4870" font-size="22" font-weight="700">외력을 고려한 접촉 보정</text>
+      <text x="179" y="499" fill="#172b3b" font-size="19" font-weight="400">예측점 주변에서 힘과 회전력을</text>
+      <text x="179" y="529" fill="#172b3b" font-size="19" font-weight="400">더 견딜 수 있는 위치를 탐색</text>
+      <path d="M336.0 563v19m-6 -6 6 6 6 -6" fill="none" stroke="#2b4870" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-1-stage-3">
+      <rect x="164" y="592" width="344" height="142" fill="#f1f5fb" rx="11" stroke="#ced9e7" />
+      <text x="179" y="632" fill="#2b4870" font-size="22" font-weight="700">목표 크기에서 실현 가능성 검사</text>
+      <text x="179" y="673" fill="#172b3b" font-size="19" font-weight="400">목표 하중·관절 토크를 검사하고</text>
+      <text x="179" y="703" fill="#172b3b" font-size="19" font-weight="400">도구 종류와 팔 배정을 함께 선택</text>
+      <path d="M336.0 737v19m-6 -6 6 6 6 -6" fill="none" stroke="#2b4870" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-1-stage-4">
+      <rect x="164" y="766" width="344" height="142" fill="#f1f5fb" rx="11" stroke="#ced9e7" />
+      <text x="179" y="806" fill="#2b4870" font-size="22" font-weight="700">접촉과 운동의 공동 최적화</text>
+      <text x="179" y="847" fill="#172b3b" font-size="19" font-weight="400">접촉 생성·유지·해제를 포함해</text>
+      <text x="179" y="877" fill="#172b3b" font-size="19" font-weight="400">작업 전체의 궤적을 계산</text>
+    </g>
+  </g>
+  <g id="method-2">
+    <rect x="522" y="137" width="344" height="85" fill="#51417a" rx="12" />
+    <text x="538" y="174" fill="#ffffff" font-size="28" font-weight="700">참고 GitHub</text>
+    <text x="538" y="204" fill="#ffffff" font-size="19" font-weight="400">scale-aware-contact-transfer</text>
+    <g id="method-2-stage-1">
+      <rect x="522" y="244" width="344" height="142" fill="#f5f2fa" rx="11" stroke="#d9d1e8" />
+      <text x="537" y="284" fill="#51417a" font-size="22" font-weight="700">주어진 기능 그룹에서 시작</text>
+      <text x="537" y="325" fill="#172b3b" font-size="19" font-weight="400">과제에 정의된 접촉 그룹과</text>
+      <text x="537" y="355" fill="#172b3b" font-size="19" font-weight="400">표면 후보를 입력으로 사용</text>
+      <path d="M694.0 389v19m-6 -6 6 6 6 -6" fill="none" stroke="#51417a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-2-stage-2">
+      <rect x="522" y="418" width="344" height="142" fill="#f5f2fa" rx="11" stroke="#d9d1e8" />
+      <text x="537" y="458" fill="#51417a" font-size="22" font-weight="700">접촉 보정과 하중 검증</text>
+      <text x="537" y="499" fill="#172b3b" font-size="19" font-weight="400">표면 후보를 보정하고 외란의</text>
+      <text x="537" y="529" fill="#172b3b" font-size="19" font-weight="400">여러 방향에서 지지 가능성 검사</text>
+      <path d="M694.0 563v19m-6 -6 6 6 6 -6" fill="none" stroke="#51417a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-2-stage-3">
+      <rect x="522" y="592" width="344" height="142" fill="#f5f2fa" rx="11" stroke="#d9d1e8" />
+      <text x="537" y="632" fill="#51417a" font-size="22" font-weight="700">목표 하중과 도구 조합 평가</text>
+      <text x="537" y="673" fill="#172b3b" font-size="19" font-weight="400">접촉 반력과 관절 토크를 계산하고</text>
+      <text x="537" y="703" fill="#172b3b" font-size="19" font-weight="400">지정된 도구·팔 배정 후보를 비교</text>
+      <path d="M694.0 737v19m-6 -6 6 6 6 -6" fill="none" stroke="#51417a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-2-stage-4">
+      <rect x="522" y="766" width="344" height="142" fill="#f5f2fa" rx="11" stroke="#d9d1e8" />
+      <text x="537" y="806" fill="#51417a" font-size="22" font-weight="700">구간별 계획과 MuJoCo 실행</text>
+      <text x="537" y="847" fill="#172b3b" font-size="19" font-weight="400">키프레임과 전이 구간을 풀고</text>
+      <text x="537" y="877" fill="#172b3b" font-size="19" font-weight="400">수락된 계획을 접촉 제어로 실행</text>
+    </g>
+  </g>
+  <g id="method-3">
+    <rect x="880" y="137" width="344" height="85" fill="#10675b" rx="12" />
+    <text x="896" y="174" fill="#ffffff" font-size="28" font-weight="700">우리 베이스라인</text>
+    <text x="896" y="204" fill="#ffffff" font-size="19" font-weight="400">ShMin 로봇 실험</text>
+    <g id="method-3-stage-1">
+      <rect x="880" y="244" width="344" height="142" fill="#eaf6f2" rx="11" stroke="#b9dbcf" />
+      <text x="895" y="284" fill="#10675b" font-size="22" font-weight="700">기존 Net1 → Net2</text>
+      <text x="895" y="325" fill="#172b3b" font-size="19" font-weight="400">한 손과 한 부품씩 처리해</text>
+      <text x="895" y="355" fill="#172b3b" font-size="19" font-weight="400">손 부위 배정안과 표면점을 예측</text>
+      <path d="M1052.0 389v19m-6 -6 6 6 6 -6" fill="none" stroke="#10675b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-3-stage-2">
+      <rect x="880" y="418" width="344" height="142" fill="#eaf6f2" rx="11" stroke="#b9dbcf" />
+      <text x="895" y="458" fill="#10675b" font-size="22" font-weight="700">그리퍼 패드와 지지점 배치</text>
+      <text x="895" y="499" fill="#172b3b" font-size="19" font-weight="400">반대편 패드는 CAD에서 찾고</text>
+      <text x="895" y="529" fill="#172b3b" font-size="19" font-weight="400">상자 밑면 팁은 무게중심으로 결정</text>
+      <path d="M1052.0 563v19m-6 -6 6 6 6 -6" fill="none" stroke="#10675b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-3-stage-3">
+      <rect x="880" y="592" width="344" height="142" fill="#eaf6f2" rx="11" stroke="#b9dbcf" />
+      <text x="895" y="632" fill="#10675b" font-size="22" font-weight="700">시연 크기 유지 · 고정 도구</text>
+      <text x="895" y="673" fill="#172b3b" font-size="19" font-weight="400">두 작업 모두 그리퍼 2개 사용</text>
+      <text x="895" y="703" fill="#172b3b" font-size="19" font-weight="400">상자에서는 밑면 지지 팁을 추가</text>
+      <path d="M1052.0 737v19m-6 -6 6 6 6 -6" fill="none" stroke="#10675b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="method-3-stage-4">
+      <rect x="880" y="766" width="344" height="142" fill="#eaf6f2" rx="11" stroke="#b9dbcf" />
+      <text x="895" y="806" fill="#10675b" font-size="22" font-weight="700">시연 궤적을 따르는 재생</text>
+      <text x="895" y="847" fill="#172b3b" font-size="19" font-weight="400">팔 자세와 간섭을 검사한 뒤</text>
+      <text x="895" y="877" fill="#172b3b" font-size="19" font-weight="400">유한 질량 손목으로 접촉 물리를 시험</text>
+    </g>
+  </g>
+  <g id="stage-1">
+    <text x="32" y="305" fill="#172b3b" font-size="22" font-weight="700">접촉 후보</text>
+    <text x="33" y="338" fill="#415767" font-size="17" font-weight="400">손 → 표면점</text>
+  </g>
+  <g id="stage-2">
+    <text x="32" y="479" fill="#172b3b" font-size="22" font-weight="700">접촉점 선택</text>
+    <text x="33" y="512" fill="#415767" font-size="17" font-weight="400">하중·형상</text>
+  </g>
+  <g id="stage-3">
+    <text x="32" y="653" fill="#172b3b" font-size="22" font-weight="700">로봇 배치</text>
+    <text x="33" y="686" fill="#415767" font-size="17" font-weight="400">크기·도구</text>
+  </g>
+  <g id="stage-4">
+    <text x="32" y="827" fill="#172b3b" font-size="22" font-weight="700">작업 실행</text>
+    <text x="33" y="860" fill="#415767" font-size="17" font-weight="400">궤적·검증</text>
+  </g>
+  <line x1="32" x2="1224" y1="932" y2="932" stroke="#dbe3e8" />
+  <text x="33" y="956" fill="#415767" font-size="17" font-weight="400">논문 Fig. 1·2, Sec. III–IV    /    참고 구현 9f42d93    /    우리 코드의 실행 범위는 작업별 그림에 표시</text>
+</svg>
