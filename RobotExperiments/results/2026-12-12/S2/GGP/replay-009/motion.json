@@ -1,0 +1,48 @@
+{
+  "accepted": false,
+  "status": "upstream_cito_rejected",
+  "intervals": [
+    {
+      "from": "open_start",
+      "to": "opening",
+      "duration_s": 0.5249999999999986,
+      "steps": 8,
+      "solver_diagnostics": "interval0_solver.json",
+      "failed_iterate": "interval0_unaccepted.npz"
+    }
+  ],
+  "scope": "Held opening. Zero endpoint speeds per interval. CAD solid inertia and passive hinge. Full geometry checked separately during replay.",
+  "endpoint_polishes": [
+    {
+      "frame": "open_start",
+      "max_joint_correction_rad": 4.350780735684623e-09,
+      "lid_position_discrepancy_m": 1.127203238917635e-16,
+      "lid_rotation_discrepancy_rad": 1.096387256732239e-16
+    },
+    {
+      "frame": "opening",
+      "max_joint_correction_rad": 0.00030571812170165913,
+      "lid_position_discrepancy_m": 0.00010423104230494207,
+      "lid_rotation_discrepancy_rad": 1.4953631648145185e-05
+    },
+    {
+      "frame": "opening_late",
+      "max_joint_correction_rad": 0.0002706019039639823,
+      "lid_position_discrepancy_m": 0.00010933390065336643,
+      "lid_rotation_discrepancy_rad": 2.950478910010217e-05
+    },
+    {
+      "frame": "open_done",
+      "max_joint_correction_rad": 0.0001156785171014807,
+      "lid_position_discrepancy_m": 6.848022268641521e-05,
+      "lid_rotation_discrepancy_rad": 1.9575262794461473e-05
+    },
+    {
+      "frame": "hold_final",
+      "max_joint_correction_rad": 0.00024011231009135603,
+      "lid_position_discrepancy_m": 0.0001673940418111616,
+      "lid_rotation_discrepancy_rad": 2.97850799072808e-05
+    }
+  ],
+  "reason": "NLP rejected [ipopt]: Error_In_Step_Computation"
+}

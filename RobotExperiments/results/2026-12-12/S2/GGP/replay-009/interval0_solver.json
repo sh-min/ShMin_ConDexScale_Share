@@ -1,0 +1,166 @@
+{
+  "status": "Error_In_Step_Computation",
+  "accepted": false,
+  "constraints": [
+    {
+      "index": 1166,
+      "violation": 3.9650581859336863e-13,
+      "value": 3.9650581859336863e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1302,
+      "violation": 2.3188300929566875e-13,
+      "value": 2.3188300929566875e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 488,
+      "violation": 2.1963448517126828e-13,
+      "value": 2.1963448517126828e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1170,
+      "violation": 1.8226756812434391e-13,
+      "value": 1.8226756812434391e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1438,
+      "violation": 1.733279499199502e-13,
+      "value": 1.733279499199502e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1306,
+      "violation": 1.6619925288170183e-13,
+      "value": 1.6619925288170183e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1442,
+      "violation": 1.177668069216825e-13,
+      "value": 1.177668069216825e-13,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1030,
+      "violation": 9.115814045788439e-14,
+      "value": 9.115814045788439e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1034,
+      "violation": 3.520323807562862e-14,
+      "value": 3.520323807562862e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1308,
+      "violation": 3.26117361209254e-14,
+      "value": 3.26117361209254e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 894,
+      "violation": 3.22729152820346e-14,
+      "value": 3.22729152820346e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 898,
+      "violation": 2.869592503996073e-14,
+      "value": 2.869592503996073e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1468,
+      "violation": 2.683964162031316e-14,
+      "value": 2.683964162031316e-14,
+      "lower": 0.0,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/optimization.py:67 in equality\n  opti.subject_to(expression[i] == 0)"
+    },
+    {
+      "index": 1444,
+      "violation": 2.5539511466508983e-14,
+      "value": 2.5539511466508983e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 490,
+      "violation": 2.093843712138639e-14,
+      "value": 2.093843712138639e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1470,
+      "violation": 1.4127587988355117e-14,
+      "value": -1.4127587988355117e-14,
+      "lower": 0.0,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/optimization.py:67 in equality\n  opti.subject_to(expression[i] == 0)"
+    },
+    {
+      "index": 762,
+      "violation": 1.202396160668333e-14,
+      "value": 1.202396160668333e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 758,
+      "violation": 1.048074533925579e-14,
+      "value": 1.048074533925579e-14,
+      "lower": null,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/finger_grasp.py:83 in reaction_with_witness\n  f=opti.variable(3);opti.subject_to(f[2]>=0);opti.subject_to(ca.sumsqr(f[:2])<=(self.mu*f[2])**2);opti.set_initial(f,seed)"
+    },
+    {
+      "index": 1233,
+      "violation": 8.631984016460592e-15,
+      "value": -8.631984016460592e-15,
+      "lower": 0.0,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/optimization.py:67 in equality\n  opti.subject_to(expression[i] == 0)"
+    },
+    {
+      "index": 1235,
+      "violation": 8.43769498715119e-15,
+      "value": 8.43769498715119e-15,
+      "lower": 0.0,
+      "upper": 0.0,
+      "source": "Opti constraint of shape 1x1, called from scale-aware-contact-transfer/src/contact_transfer/optimization.py:67 in equality\n  opti.subject_to(expression[i] == 0)"
+    }
+  ]
+}

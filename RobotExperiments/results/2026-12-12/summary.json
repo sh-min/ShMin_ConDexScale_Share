@@ -1,0 +1,263 @@
+{
+  "finished": true,
+  "settings": {
+    "cases": [
+      "S1-A",
+      "S1-B",
+      "S1-C",
+      "S2"
+    ],
+    "tools": "GGP",
+    "support_mask": true,
+    "desk_scale": 2.0,
+    "box_scale": 1.25,
+    "radius_mm": 8.0,
+    "pad_depth_mm": 0.5,
+    "pad_normal_deg": 15.0,
+    "options": 3,
+    "proposals": 48,
+    "robot_budget": 24,
+    "max_plans": 4
+  },
+  "rows": [
+    {
+      "case": "S1-A",
+      "segment": 1,
+      "leg": "leg4",
+      "folder": "S1-A/insertion-01",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-A",
+      "segment": 2,
+      "leg": "leg3",
+      "folder": "S1-A/insertion-02",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg3": {
+          "insertion_number": 2,
+          "part": "leg3",
+          "hand": "right",
+          "original_contact_st_s": 416.5305,
+          "original_age_s": 0.0,
+          "original_max_gap_m": 0.0012000001341104507,
+          "selected_contact_st_s": 416.5305,
+          "selected_age_s": 0.0,
+          "selected_max_gap_m": 0.0012000001341104507,
+          "status": "no_mesh_valid_frame",
+          "reason": "No simultaneous complete observation in the causal window meets the mesh tolerance.",
+          "earlier_eligible_frames_checked": 83
+        }
+      },
+      "detail": "leg3 no_mesh_valid_frame"
+    },
+    {
+      "case": "S1-A",
+      "segment": 3,
+      "leg": "leg1",
+      "folder": "S1-A/insertion-03",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg1": {
+          "insertion_number": 3,
+          "part": "leg1",
+          "hand": "left",
+          "original_contact_st_s": 429.5716,
+          "original_age_s": 0.0,
+          "original_max_gap_m": 0.0014400001341104505,
+          "selected_contact_st_s": 429.5716,
+          "selected_age_s": 0.0,
+          "selected_max_gap_m": 0.0014400001341104505,
+          "status": "no_mesh_valid_frame",
+          "reason": "No simultaneous complete observation in the causal window meets the mesh tolerance.",
+          "earlier_eligible_frames_checked": 83
+        }
+      },
+      "detail": "leg1 no_mesh_valid_frame"
+    },
+    {
+      "case": "S1-A",
+      "segment": 4,
+      "leg": "leg2",
+      "folder": "S1-A/insertion-04",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-B",
+      "segment": 1,
+      "leg": "leg4",
+      "folder": "S1-B/insertion-01",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg4": {
+          "insertion_number": 1,
+          "part": "leg4",
+          "hand": "right",
+          "original_contact_st_s": 252.3997,
+          "original_age_s": 0.0,
+          "original_max_gap_m": 0.0020369095559508847,
+          "selected_contact_st_s": 252.3997,
+          "selected_age_s": 0.0,
+          "selected_max_gap_m": 0.0020369095559508847,
+          "status": "no_mesh_valid_frame",
+          "reason": "No simultaneous complete observation in the causal window meets the mesh tolerance.",
+          "earlier_eligible_frames_checked": 83
+        }
+      },
+      "detail": "leg4 no_mesh_valid_frame"
+    },
+    {
+      "case": "S1-B",
+      "segment": 2,
+      "leg": "leg3",
+      "folder": "S1-B/insertion-02",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg3": {
+          "insertion_number": 2,
+          "part": "leg3",
+          "hand": "right",
+          "original_contact_st_s": 269.8047,
+          "original_age_s": 0.0,
+          "original_max_gap_m": 0.00126000013411045,
+          "selected_contact_st_s": 269.8047,
+          "selected_age_s": 0.0,
+          "selected_max_gap_m": 0.00126000013411045,
+          "status": "no_mesh_valid_frame",
+          "reason": "No simultaneous complete observation in the causal window meets the mesh tolerance.",
+          "earlier_eligible_frames_checked": 83
+        }
+      },
+      "detail": "leg3 no_mesh_valid_frame"
+    },
+    {
+      "case": "S1-B",
+      "segment": 3,
+      "leg": "leg1",
+      "folder": "S1-B/insertion-03",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-B",
+      "segment": 4,
+      "leg": "leg2",
+      "folder": "S1-B/insertion-04",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-C",
+      "segment": 1,
+      "leg": "leg4",
+      "folder": "S1-C/insertion-01",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-C",
+      "segment": 2,
+      "leg": "leg3",
+      "folder": "S1-C/insertion-02",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_target_geometry",
+      "selected_profile": null,
+      "GGP": "no_target_geometry",
+      "detail": "GGP proposals 0, load 0/0, arms 0/0"
+    },
+    {
+      "case": "S1-C",
+      "segment": 3,
+      "leg": "leg1",
+      "folder": "S1-C/insertion-03",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg1": {
+          "insertion_number": 3,
+          "part": "leg1",
+          "hand": "left",
+          "original_contact_st_s": null,
+          "original_age_s": null,
+          "original_max_gap_m": null,
+          "selected_contact_st_s": null,
+          "selected_age_s": null,
+          "selected_max_gap_m": null,
+          "status": "insufficient_contacts"
+        }
+      },
+      "detail": "leg1 insufficient_contacts"
+    },
+    {
+      "case": "S1-C",
+      "segment": 4,
+      "leg": "leg2",
+      "folder": "S1-C/insertion-04",
+      "motion_executed": false,
+      "passed": null,
+      "status": "observation_rejected",
+      "reason": {
+        "leg2": {
+          "insertion_number": 4,
+          "part": "leg2",
+          "hand": "left",
+          "original_contact_st_s": null,
+          "original_age_s": null,
+          "original_max_gap_m": null,
+          "selected_contact_st_s": null,
+          "selected_age_s": null,
+          "selected_max_gap_m": null,
+          "status": "insufficient_contacts"
+        }
+      },
+      "detail": "leg2 insufficient_contacts"
+    },
+    {
+      "case": "S2",
+      "segment": "opening",
+      "leg": null,
+      "folder": "S2",
+      "motion_executed": false,
+      "passed": null,
+      "status": "no_preflight_accepted_opening",
+      "selected_profile": null,
+      "GGP": "no_preflight_accepted_opening",
+      "detail": "GGP proposals 48, load 159/159, arms 24/24"
+    }
+  ],
+  "executed": 0,
+  "passed": 0,
+  "errors": 0
+}

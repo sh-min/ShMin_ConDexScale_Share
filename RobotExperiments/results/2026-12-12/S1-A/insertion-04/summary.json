@@ -1,0 +1,153 @@
+{
+  "task": "assembly",
+  "seed": 17,
+  "networks": {
+    "net1": "a6f96d987e3af5ff23f589c67e10215b33bec58df35a94aedd65c780e893f62c",
+    "net2": "cfdf95b524ea2e6e063c99fe8b243278109ae9c1b2968327ffd4e02f92201c43"
+  },
+  "reference_commit": "9f42d939c031835cecb5735c0a935d27bb62f29f",
+  "mask": "top_third_slot_bottom",
+  "scale": 2.0,
+  "masses_kg": [
+    0.609,
+    0.025
+  ],
+  "settings": {
+    "position_radius_m": 0.008,
+    "normal_radius_deg": 15.0,
+    "options_per_anchor": 3,
+    "rho_min": 0.1,
+    "base_disturbance_N": 1.0,
+    "hinge_disturbance_Nm": 0.15,
+    "friction": 0.8,
+    "point_normal_max_N": 40.0,
+    "closing_force_per_finger_N": 18.0,
+    "aperture_max_m": 0.07996,
+    "pad_half_width_m": 0.007875,
+    "pad_half_height_m": 0.008325,
+    "pad_depth_tolerance_m": 0.0005,
+    "pad_normal_cosine": 0.9659258262890683
+  },
+  "profiles": {
+    "GGP": {
+      "profile": "GGP",
+      "workcell": {
+        "scenario": "free_articulated/free_box_lid.json",
+        "registration_phase": "approach",
+        "workcell_from_demo_world": [
+          [
+            0.9314462253429557,
+            -0.36387900364593706,
+            0.0,
+            0.4969100570077281
+          ],
+          [
+            0.36387900364593706,
+            0.9314462253429557,
+            0.0,
+            0.68636827231784
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.2931
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "registration_rule": "Match recorded base horizontal heading and origin, preserve scale, gravity and tilt.",
+        "orientation_trials": {
+          "G": 4,
+          "P": 4
+        },
+        "scope": "Fixed keyframe equilibrium, native tool pose IK and seven joint effort bounds per assigned Panda. Collision, path and dynamics require separate checks.",
+        "arms": [
+          {
+            "id": "arm0",
+            "kind": "G",
+            "robot_base": [
+              -0.55,
+              -0.45,
+              0
+            ],
+            "robot_yaw": 0.6857295109062862,
+            "robot_urdf": "gripper_arm.urdf"
+          },
+          {
+            "id": "arm1",
+            "kind": "P",
+            "robot_base": [
+              0.45,
+              -0.55,
+              0
+            ],
+            "robot_yaw": 2.256525837701183,
+            "robot_urdf": "point_arm.urdf"
+          },
+          {
+            "id": "arm2",
+            "kind": "G",
+            "robot_base": [
+              0.1,
+              0.5,
+              0.4
+            ],
+            "robot_yaw": -1.750649826587375,
+            "robot_urdf": "gripper_arm.urdf"
+          }
+        ]
+      },
+      "screening": {
+        "top_gripper_predictions": 57,
+        "bottom_predictions": 53,
+        "leg_gripper_predictions": 23,
+        "inspected": 4324,
+        "top_G_no_target_patch": 4324,
+        "no_complete_CAD_patch_set_on_either_scale": 4324,
+        "leg_G_no_target_patch": 752
+      },
+      "evaluated_proposals": 0,
+      "source_certified": 0,
+      "unique_target_geometries": 0,
+      "held_all_loads": 0,
+      "failures_by_pose": {
+        "approach": {},
+        "insertion_1": {},
+        "insertion_2": {},
+        "insertion_3": {},
+        "seat_target": {},
+        "hold_final": {}
+      },
+      "target_pass_by_pose": {
+        "approach": 0,
+        "insertion_1": 0,
+        "insertion_2": 0,
+        "insertion_3": 0,
+        "seat_target": 0,
+        "hold_final": 0
+      },
+      "status": "no_target_geometry",
+      "mask": "top_third_slot_bottom",
+      "motion_executed": false,
+      "passed": null,
+      "initial_geometries_checked": 0,
+      "initial_robot_pass": 0,
+      "selected_target": null,
+      "replay": {
+        "status": "no_target_geometry",
+        "motion_executed": false,
+        "attempts": []
+      },
+      "attempt_status_counts": {}
+    }
+  },
+  "status": "no_target_geometry",
+  "motion_executed": false,
+  "passed": null,
+  "selected_profile": null
+}

@@ -1,0 +1,1 @@
+{"folder": "insertion-03", "number": 3, "leg": "leg1", "socket": "sock3", "source": "S1-C-2", "rejected": {"leg1": {"insertion_number": 3, "part": "leg1", "hand": "left", "original_contact_st_s": null, "original_age_s": null, "original_max_gap_m": null, "selected_contact_st_s": null, "selected_age_s": null, "selected_max_gap_m": null, "status": "insufficient_contacts"}}}

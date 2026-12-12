@@ -1,0 +1,14 @@
+case	segment	leg	status	detail	selected_profile	motion_executed	passed	GGP	GG	folder
+S1-A	1	leg4	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-A/insertion-01
+S1-A	2	leg3	observation_rejected	leg3 no_mesh_valid_frame		False				S1-A/insertion-02
+S1-A	3	leg1	observation_rejected	leg1 no_mesh_valid_frame		False				S1-A/insertion-03
+S1-A	4	leg2	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-A/insertion-04
+S1-B	1	leg4	observation_rejected	leg4 no_mesh_valid_frame		False				S1-B/insertion-01
+S1-B	2	leg3	observation_rejected	leg3 no_mesh_valid_frame		False				S1-B/insertion-02
+S1-B	3	leg1	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-B/insertion-03
+S1-B	4	leg2	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-B/insertion-04
+S1-C	1	leg4	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-C/insertion-01
+S1-C	2	leg3	no_target_geometry	GGP proposals 0, load 0/0, arms 0/0		False		no_target_geometry		S1-C/insertion-02
+S1-C	3	leg1	observation_rejected	leg1 insufficient_contacts		False				S1-C/insertion-03
+S1-C	4	leg2	observation_rejected	leg2 insufficient_contacts		False				S1-C/insertion-04
+S2	opening		no_preflight_accepted_opening	GGP proposals 48, load 159/159, arms 24/24		False		no_preflight_accepted_opening		S2

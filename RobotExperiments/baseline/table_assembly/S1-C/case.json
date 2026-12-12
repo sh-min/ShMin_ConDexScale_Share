@@ -1,8 +1,0 @@
-{
-  "case_id": "S1-C",
-  "task": "table_assembly",
-  "baseline": true,
-  "default_episode_folder": "3_S1-C-2",
-  "source_video": "S1C2_success_pip_keyframes.mp4",
-  "description": "상판과 다리를 세워 둔 시연. 거치대에서 상판을 꺼내 소켓이 위로 오게 눕힌 뒤 다리를 끼운다."
-}

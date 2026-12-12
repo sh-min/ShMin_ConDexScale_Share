@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로봇 접촉점</title>
+<style>
+body{max-width:1100px;margin:auto;padding:20px;font:15px/1.6 system-ui;color:#19324b;background:#f4f7fa}
+select,button{padding:7px;border:1px solid #abc;border-radius:6px;background:white;margin:3px}
+canvas{width:100%;height:49vh;display:block;touch-action:none;background:white;cursor:grab;border-radius:10px}
+th,td{padding:5px 10px;text-align:left;border-bottom:1px solid #ccdbe6}table{font-size:14px;border-collapse:collapse;width:100%}
+small{color:#34546d}#info{font-weight:600;margin:10px 0}span{font-weight:700;margin-right:12px}
+</style>
+<h2 id="title"></h2>
+<div id="info"></div>
+<label>후보 <select id="candidate"></select></label>
+<label>시연 자세 <select id="frame"></select></label>
+<label>부품 <select id="part"><option value="all">전체</option><option value="base">몸통</option><option value="lid">뚜껑</option></select></label>
+<button id="reset">초기 시점</button>
+<canvas id="view"></canvas>
+<small>드래그로 회전하고 휠로 확대합니다. 가려진 점도 표시합니다. 시연 자세는 검사 기준이며 실제 운동 기록은 별도 영상에 저장됩니다.</small>
+<div id="legend"></div><p id="desc"></p>
+<div style="overflow:auto"><table><thead><tr><th>역할</th><th>Net2 번호</th><th>전이 번호</th><th>최종 번호</th><th>원본 보정 mm</th><th>목표 보정 mm</th><th>최종 부품 좌표 mm</th></tr></thead><tbody id="coords"></tbody></table></div>
+<script>
+const D=__CONTACTS__,get=id=>document.getElementById(id),box=get("view"),ctx=box.getContext("2d"),
+sel=get("candidate"),frame=get("frame"),part=get("part");
+if(D.desk){
+ part.options[1].value='top';part.options[1].text='상판';
+ part.options[2].value='leg';part.options[2].text='다리';
+}
+const names={top_gripper:"상판 패드 A",leg_gripper:"다리 패드 A",top_tip:"상판 지지 팁",base_gripper:"몸통 패드 A",lid_gripper:"뚜껑 패드 A",base_tip:"밑면 지지 팁"};
+get("title").textContent=D.title+"  /  "+D.profile+"  /  "+D.scale+"배 접촉점"+(D.mask?.endsWith("third_slot_bottom")?"  /  바닥 후보 제한":"  /  원본 추론");
+get("info").textContent=(D.executed?"물리 실행":"물리 미실행")+"   ·   "+D.status;
+D.rows.forEach(r=>sel.add(new Option((r.id===D.selected?"계획 선택 ":"검사 ")+r.id+"   ("+r.passed.filter(Boolean).length+"/"+D.phases.length+")",r.id)));
+if(!D.rows.length)sel.add(new Option("Net2 1순위 예측만 표시",0));
+if(D.selected!==null)sel.value=D.selected;
+D.phases.forEach((f,i)=>frame.add(new Option(f.name+(f.angle===null?"":"  "+f.angle.toFixed(1)+"°"),i)));
+const colors={raw:"#2769cb",source:"#823bba",final:"#c52349",cad:"#c86c00",tip:"#008569"};
+for(const [k,v] of Object.entries({raw:"Net2 예측",source:"원본 보정 후 전이",final:"목표 패드 A",cad:"CAD 패드 B",tip:"목표 팁"})){
+ const s=document.createElement("span");s.style.color=colors[k];s.textContent="● "+v;get("legend").append(s)
+}
+let a=.54,b=.34,zoom=1,last;
+const delta=(p,q)=>1000*Math.hypot(...p.map((v,i)=>v-q[i]));
+function draw(){
+ const w=box.width=box.clientWidth*2,h=box.height=box.clientHeight*2;
+ const f=D.phases[+frame.value],r=D.rows[+sel.value],faces=[],dots=[];
+ const point=(k,p)=>(k==="base"||k==="top")?p:f.pose.slice(0,3).map(t=>t[0]*p[0]+t[1]*p[1]+t[2]*p[2]+t[3]);
+ const shown=k=>part.value==="all"||part.value===k;
+ for(const [k,m] of Object.entries(D.meshes)){
+  if(!shown(k))continue;
+  const pts=m.vertices_m.map(p=>point(k,p));
+  for(const tri of m.faces) faces.push([k,tri.map(i=>pts[i])]);
+ }
+ const vertices=faces.flatMap(t=>t[1]);
+ const center=[0,1,2].map(i=>{const v=vertices.map(p=>p[i]);return (Math.min(...v)+Math.max(...v))/2});
+ const scale=.44*zoom*Math.min(w,h)/Math.max(...vertices.map(p=>delta(p,center)/1000));
+ function project(p){
+  const [x,y,z]=p.map((v,i)=>v-center[i]),u=x*Math.sin(a)+y*Math.cos(a);
+  return [w/2+scale*(x*Math.cos(a)-y*Math.sin(a)),h/2-scale*(z*Math.cos(b)+u*Math.sin(b)),z*Math.sin(b)-u*Math.cos(b)]
+ }
+ const depth=t=>t[1].reduce((n,p)=>n+p[2],0);
+ for(const [k,tri] of faces.map(([k,t])=>[k,t.map(project)]).sort((p,q)=>depth(p)-depth(q))){
+  ctx.beginPath();for(const p of tri)ctx.lineTo(p[0],p[1]);ctx.closePath();
+  ctx.fillStyle=(k==="base"||k==="top")?"#b5d3e7":"#f1d49f";ctx.fill();ctx.strokeStyle="#344f701f";ctx.stroke()
+ }
+ get("coords").replaceChildren();
+ if(r){
+  get("desc").textContent=(r.fallback?"원본 하중 인증 미확보, 예측점 전이":"원본 하중 인증 통과")+"   /   목표 하중 검사 "+(r.passed[+frame.value]?"통과":"미통과")+"   /   ρ = "+(r.rho[+frame.value]?.toFixed(3)??"미인증");
+  for(const c of r.contacts){
+   if(!shown(c.link))continue;
+   for(const k of ["raw","source","final","cad"])if(c[k])dots.push([k==="final"&&!c.cad?"tip":k,point(c.link,c[k])]);
+   const mm=p=>p.map(v=>(1000*v).toFixed(2)).join(", ");
+   const tr=get("coords").insertRow();
+   for(const text of [names[c.role],c.index,c.source_index,c.final_index,(delta(c.raw,c.source)/D.scale).toFixed(2),delta(c.source,c.final).toFixed(2),mm(c.final)])tr.insertCell().textContent=text;
+   if(c.cad){const t=get("coords").insertRow();t.insertCell().textContent=names[c.role].replace("A","B");t.insertCell().colSpan=5;t.insertCell().textContent=mm(c.cad)}
+  }
+ }else{
+  get("desc").textContent="배정 가능한 목표 형상이 없어 원본 예측만 표시합니다.";
+  for(const [k,pts] of Object.entries(D.raw))if(shown(k))for(const [id,p] of pts)dots.push(["raw",point(k,p.map(x=>x*D.scale))]);
+ }
+ for(const [k,p] of dots){const [x,y]=project(p);ctx.beginPath();ctx.arc(x,y,k==="raw"?18:k==="source"?13:9,0,Math.PI*2);ctx.fillStyle=colors[k];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()}
+}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+box.onpointermove=e=>{if(!last)return;a+=(e.clientX-last[0])*.01;b+=(e.clientY-last[1])*.01;last=[e.clientX,e.clientY];draw()};
+box.onlostpointercapture=()=>last=null;
+box.onwheel=e=>{e.preventDefault();zoom=Math.max(.3,Math.min(10,zoom*Math.exp(-e.deltaY*.001)));draw()};
+get("reset").onclick=()=>{a=.54;b=.34;zoom=1;draw()};
+sel.onchange=frame.onchange=part.onchange=window.onresize=draw;draw()
+</script></html>

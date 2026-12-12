@@ -2,7 +2,7 @@
 
 ## 로봇 실험 베이스라인
 
-[책상 조립 3개 시연과 경첩 상자 열기](RobotExperiments/baseline/)에서 원본 Net1과 Net2를 사용했다. 시나리오별 접촉점 그림, 회전 가능한 3D 뷰어와 물리 실행 전 중단 원인을 정리했다. [이전 밑면 지지 실험과 영상](RobotExperiments/archive/s2_underside_tip/)
+[책상 조립과 경첩 상자 열기](RobotExperiments/)에 원본 Net1과 Net2, 그리퍼 두 개와 라운드팁 한 개를 사용했다. 네 시연의 13개 구간 모두 물리 실행 전에 중단됐다. [구간별 중단 원인과 3D 접촉점](RobotExperiments/results/2026-12-12/)에서 결과를 확인할 수 있다.
 
 ## 12월 8일 · 원본 베이스라인과 두 후보 탐색 방식
 

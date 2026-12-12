@@ -1,0 +1,948 @@
+{
+  "task": "box",
+  "seed": 17,
+  "networks": {
+    "net1": "a6f96d987e3af5ff23f589c67e10215b33bec58df35a94aedd65c780e893f62c",
+    "net2": "cfdf95b524ea2e6e063c99fe8b243278109ae9c1b2968327ffd4e02f92201c43"
+  },
+  "reference_commit": "9f42d939c031835cecb5735c0a935d27bb62f29f",
+  "mask": "base_third_slot_bottom",
+  "scale": 1.25,
+  "masses_kg": [
+    1.0,
+    0.1
+  ],
+  "settings": {
+    "position_radius_m": 0.008,
+    "normal_radius_deg": 15.0,
+    "options_per_anchor": 3,
+    "rho_min": 0.1,
+    "base_disturbance_N": 1.0,
+    "hinge_disturbance_Nm": 0.15,
+    "friction": 0.8,
+    "point_normal_max_N": 40.0,
+    "closing_force_per_finger_N": 18.0,
+    "aperture_max_m": 0.07996,
+    "pad_half_width_m": 0.007875,
+    "pad_half_height_m": 0.008325,
+    "pad_depth_tolerance_m": 0.0005,
+    "pad_normal_cosine": 0.9659258262890683
+  },
+  "profiles": {
+    "GGP": {
+      "profile": "GGP",
+      "workcell": {
+        "scenario": "free_articulated/free_box_lid.json",
+        "registration_phase": "open_start",
+        "workcell_from_demo_world": [
+          [
+            -0.12375618783420239,
+            0.9923126553525081,
+            0.0,
+            -0.023809354952526177
+          ],
+          [
+            -0.9923126553525081,
+            -0.12375618783420239,
+            -0.0,
+            -0.46079574066688667
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -0.3368
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "registration_rule": "Match recorded base horizontal heading and origin, preserve scale, gravity and tilt.",
+        "orientation_trials": {
+          "G": 4,
+          "P": 4
+        },
+        "scope": "Fixed keyframe equilibrium, native tool pose IK and seven joint effort bounds per assigned Panda. Collision, path and dynamics require separate checks.",
+        "arms": [
+          {
+            "id": "arm0",
+            "kind": "G",
+            "robot_base": [
+              -0.55,
+              -0.45,
+              0
+            ],
+            "robot_yaw": 0.6857295109062862,
+            "robot_urdf": "gripper_arm.urdf"
+          },
+          {
+            "id": "arm1",
+            "kind": "P",
+            "robot_base": [
+              0.45,
+              -0.55,
+              0
+            ],
+            "robot_yaw": 2.256525837701183,
+            "robot_urdf": "point_arm.urdf"
+          },
+          {
+            "id": "arm2",
+            "kind": "G",
+            "robot_base": [
+              0.1,
+              0.5,
+              0.4
+            ],
+            "robot_yaw": -1.750649826587375,
+            "robot_urdf": "gripper_arm.urdf"
+          }
+        ]
+      },
+      "screening": {
+        "base_gripper_predictions": 10,
+        "base_handle_predictions": 10,
+        "bottom_predictions": 16,
+        "lid_gripper_predictions": 10,
+        "lid_handle_predictions": 10,
+        "inspected": 133,
+        "lid_G_no_target_patch": 80,
+        "no_complete_CAD_patch_set_on_either_scale": 85,
+        "base_G_no_target_patch": 15
+      },
+      "evaluated_proposals": 48,
+      "source_certified": 22,
+      "unique_target_geometries": 159,
+      "held_all_loads": 159,
+      "failures_by_pose": {
+        "open_start": {},
+        "opening": {},
+        "opening_late": {},
+        "open_done": {},
+        "hold_final": {}
+      },
+      "target_pass_by_pose": {
+        "open_start": 159,
+        "opening": 159,
+        "opening_late": 159,
+        "open_done": 159,
+        "hold_final": 159
+      },
+      "status": "no_preflight_accepted_opening",
+      "mask": "base_third_slot_bottom",
+      "motion_executed": false,
+      "passed": null,
+      "initial_geometries_checked": 24,
+      "initial_robot_pass": 24,
+      "selected_target": null,
+      "replay": {
+        "status": "no_preflight_accepted_opening",
+        "passed": false,
+        "motion_executed": false,
+        "attempts": [
+          {
+            "candidate": 0,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.015077530461895756,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.037023321169486006,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.014915902893214204
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 5.608766029141018e-10,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 0
+          },
+          {
+            "candidate": 1,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.009004129015299105,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03341807973565494,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.017806502898350552
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 1.702306974854143e-09,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 1
+          },
+          {
+            "candidate": 2,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.004835282536767363,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03210661466389369,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.0213447341448306
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 1.0913250638519982e-08,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 2
+          },
+          {
+            "candidate": 3,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.015077530461895756,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.037023321169486006,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.014915902893214204
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 5.608766029141018e-10,
+                          "arm1": 3.108517476047213e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 3
+          },
+          {
+            "candidate": 4,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.009004129015299105,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03341807973565494,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.017806502898350552
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 1.702306974854143e-09,
+                          "arm1": 3.108517476047213e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 4
+          },
+          {
+            "candidate": 5,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.004835282536767363,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03210661466389369,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.0213447341448306
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 5.991735807286135e-10,
+                          "arm2": 1.0913250638519982e-08,
+                          "arm1": 3.108517476047213e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 5
+          },
+          {
+            "candidate": 6,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "folder": "replay-007",
+            "status": "upstream_cito_rejected",
+            "motion_executed": false,
+            "reason": "NLP rejected [ipopt]: Error_In_Step_Computation",
+            "target_index": 6
+          },
+          {
+            "candidate": 7,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "folder": "replay-008",
+            "status": "upstream_cito_rejected",
+            "motion_executed": false,
+            "reason": "NLP rejected [ipopt]: Error_In_Step_Computation",
+            "target_index": 7
+          },
+          {
+            "candidate": 8,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "folder": "replay-009",
+            "status": "upstream_cito_rejected",
+            "motion_executed": false,
+            "reason": "NLP rejected [ipopt]: Error_In_Step_Computation",
+            "target_index": 8
+          },
+          {
+            "candidate": 9,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.005773462286489032,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03245918788064564,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.020690112691694403
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 2.4421564452841404e-10,
+                          "arm2": 5.608766029141018e-10,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 9
+          },
+          {
+            "candidate": 10,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "folder": "replay-011",
+            "status": "upstream_cito_rejected",
+            "motion_executed": false,
+            "reason": "NLP rejected [ipopt]: Maximum_Iterations_Exceeded",
+            "target_index": 10
+          },
+          {
+            "candidate": 11,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 11
+          },
+          {
+            "candidate": 12,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 12
+          },
+          {
+            "candidate": 13,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 13
+          },
+          {
+            "candidate": 14,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.028779638369608743,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.023208339407745512
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 2.4421564452841404e-10,
+                          "arm2": 1.702306974854143e-09,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 14
+          },
+          {
+            "candidate": 15,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.004675415152035691,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.02928119295917853,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.01769691061156517
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 7.542976343081114e-13,
+                          "arm2": 5.608766029141018e-10,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 15
+          },
+          {
+            "candidate": 16,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 16
+          },
+          {
+            "candidate": 17,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 17
+          },
+          {
+            "candidate": 18,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.027425153976302383,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.024088160126199083
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 2.4421564452841404e-10,
+                          "arm2": 1.0913250638519982e-08,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 18
+          },
+          {
+            "candidate": 19,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 19
+          },
+          {
+            "candidate": 20,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.025616897210166318,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.019596724578928273
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 7.542976343081114e-13,
+                          "arm2": 1.702306974854143e-09,
+                          "arm1": 7.266711272071969e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 20
+          },
+          {
+            "candidate": 21,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "no_compatible_certified_continuation",
+            "next_frame": "opening_late",
+            "rejections": [
+              {
+                "frame": "opening_late",
+                "status": "no_passing_workcell_assignment",
+                "assignments": [
+                  {
+                    "arms": [
+                      "arm0",
+                      "arm2",
+                      "arm1"
+                    ],
+                    "st": 25.77,
+                    "feasible": false,
+                    "postures": [],
+                    "ik_choices": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "torque_checks": 0,
+                    "status": "endpoint_geometry_rejected",
+                    "geometry_rejections": [
+                      {
+                        "orientations": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "unexpected_penetration_m": {
+                          "arm0_panda_link6_collision_0/arm2_panda_link6_collision_0": -0.005773462286489032,
+                          "arm0_panda_link6_collision_0/arm2_panda_link7_collision_0": -0.03245918788064564,
+                          "arm0_panda_link6_collision_0/arm2_panda_hand_collision_0": -0.020690112691694403
+                        },
+                        "site_tracking_errors_m": {
+                          "arm0": 2.4421564452841404e-10,
+                          "arm2": 5.608766029141018e-10,
+                          "arm1": 3.108517476047213e-10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "target_index": 21
+          },
+          {
+            "candidate": 22,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 22
+          },
+          {
+            "candidate": 23,
+            "arms": [
+              "arm0",
+              "arm2",
+              "arm1"
+            ],
+            "status": "motion_budget_exhausted",
+            "target_index": 23
+          }
+        ]
+      },
+      "attempt_status_counts": {
+        "no_compatible_certified_continuation": 12,
+        "upstream_cito_rejected": 4,
+        "motion_budget_exhausted": 8
+      }
+    }
+  },
+  "status": "no_preflight_accepted_opening",
+  "motion_executed": false,
+  "passed": null,
+  "selected_profile": null
+}

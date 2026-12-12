@@ -1,7 +1,0 @@
-{
-  "case_id": "S2-A",
-  "task": "table_assembly",
-  "baseline": true,
-  "default_episode_folder": null,
-  "description": "두 번째 책상 조립 시연. 원본 시연 폴더를 명시해 사용한다."
-}
