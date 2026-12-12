@@ -1,0 +1,8 @@
+{
+  "case_id": "S1-B",
+  "task": "table_assembly",
+  "baseline": true,
+  "default_episode_folder": "2_S1-B-2",
+  "source_video": "S1B2_success_pip_keyframes.mp4",
+  "description": "뒤집은 상판을 작은 받침대에 올려 두고 시작한다. 상판을 들어 받침대에서 뗀 뒤, 받침에 세워 둔 다리 네 개를 끼운다."
+}

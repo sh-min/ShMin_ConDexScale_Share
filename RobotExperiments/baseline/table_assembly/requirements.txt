@@ -1,0 +1,3 @@
+-r ../learning/requirements.txt
+-r ../planning/requirements.txt
+Pillow==12.2.0

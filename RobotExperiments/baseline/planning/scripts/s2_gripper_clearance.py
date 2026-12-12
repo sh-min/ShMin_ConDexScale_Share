@@ -102,22 +102,27 @@ class _Arm:
 
 
 class EndpointClearance:
-    """Construct once, then check successive rigid robot endpoint configurations."""
-    def __init__(self, robot, reach_report):
+    """Check successive rigid arm configurations; callers can supply a scene and grasp target per role."""
+    def __init__(self, robot, reach_report, *, placed_parts=None, grasp_targets=None):
         self.robot = robot
         self.arms = reach_report["arms"]
-        registration = reach_report["registration"]
-        rotation = Rotation.from_quat(registration["vr_world_to_robot_world_xyzw"])
-        translation = registration["vr_world_to_robot_world_translation_m"]
-        self.parts = {}
-        mesh_dir = DATA / "meshes"
-        for part, filename in (("base", "SM_BoxBase.obj"), ("lid", "SM_BoxLid.obj")):
-            pose = reach_report["observation"]["part_poses"][part]
-            transform = _pose((rotation * Rotation.from_quat(pose["orientation_world_xyzw"])).as_matrix(),
-                              rotation.apply(pose["position_world_m"]) + translation)
-            mesh = trimesh.load(mesh_dir / filename, force="mesh")
-            mesh.apply_scale(pose["component_scale"])
-            self.parts[part] = _Placed(part, _Geometry(mesh), transform)
+        self.grasp_targets = ({"right_base": "base", "left_lid": "lid", "pink_base": "base"}
+                              if grasp_targets is None else grasp_targets)
+        if placed_parts is not None:
+            self.parts = placed_parts
+        else:
+            registration = reach_report["registration"]
+            rotation = Rotation.from_quat(registration["vr_world_to_robot_world_xyzw"])
+            translation = registration["vr_world_to_robot_world_translation_m"]
+            self.parts = {}
+            mesh_dir = DATA / "meshes"
+            for part, filename in (("base", "SM_BoxBase.obj"), ("lid", "SM_BoxLid.obj")):
+                pose = reach_report["observation"]["part_poses"][part]
+                transform = _pose((rotation * Rotation.from_quat(pose["orientation_world_xyzw"])).as_matrix(),
+                                  rotation.apply(pose["position_world_m"]) + translation)
+                mesh = trimesh.load(mesh_dir / filename, force="mesh")
+                mesh.apply_scale(pose["component_scale"])
+                self.parts[part] = _Placed(part, _Geometry(mesh), transform)
 
         arm_assets = ASSETS / "panda_collision"
         self.link_geometry = [_Geometry(trimesh.load(arm_assets / f"link{i}.stl", force="mesh"))
@@ -211,7 +216,7 @@ class EndpointClearance:
     def check_arm(self, arm):
         if arm.individual:
             return arm.individual
-        target = {"right_base": "base", "left_lid": "lid", "pink_base": "base"}[arm.role]
+        target = self.grasp_targets[arm.role]
         violations = []
         for link in arm.links:
             for part in self.parts.values():

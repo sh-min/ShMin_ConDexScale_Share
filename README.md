@@ -1,8 +1,8 @@
 # ConDexScale 첫 파지 선택
 
-## 로봇 실험 · S2 상자 열기 베이스라인
+## 로봇 실험 베이스라인
 
-두 그리퍼가 같은 위치에서 몸통과 뚜껑을 잡은 채, 세 번째 팔의 구형 팁이 몸통 밑을 받치는 조건과 접촉을 끈 조건을 비교했습니다. S2 시연 한 건에서 두 조건 모두 뚜껑을 열었고, 팁을 사용하자 몸통의 최대 이동은 66.48 mm에서 1.36 mm로 줄었습니다. [베이스라인 구조와 실행 방법](RobotExperiments/baseline/) · [MuJoCo 비교 영상](RobotExperiments/baseline/results/S2_learned_grippers_underside_tip.mp4)
+[책상 조립 3개 시연과 경첩 상자 열기](RobotExperiments/baseline/)에서 원본 Net1과 Net2를 사용했다. 시나리오별 접촉점 그림, 회전 가능한 3D 뷰어와 물리 실행 전 중단 원인을 정리했다. [이전 밑면 지지 실험과 영상](RobotExperiments/archive/s2_underside_tip/)
 
 ## 12월 8일 · 원본 베이스라인과 두 후보 탐색 방식
 

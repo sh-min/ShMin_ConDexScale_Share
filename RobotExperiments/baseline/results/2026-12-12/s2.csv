@@ -1,0 +1,6 @@
+phase,source_pad_rejected,target_candidates,contact_pass,robot_pass,target_primal_infeasible,motion_executed
+open_start,54,54,42,42,12,False
+opening,54,54,0,0,54,False
+opening_late,54,54,0,0,54,False
+open_done,54,54,0,0,54,False
+hold_final,54,54,0,0,54,False

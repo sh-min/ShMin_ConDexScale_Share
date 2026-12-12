@@ -83,12 +83,19 @@ def build_inputs(part, *, feat_norm=False, com_feat=True, contact_geom=False, se
     source, pose = observation["source"], observation["part_pose_vr"]
     if seed != source["surface_seed"]:
         raise ValueError(f"Packaged surface seed is {source['surface_seed']}")
-    records = source["contacts"]
     with np.load(DATA / f"{part}_surface.npz", allow_pickle=False) as surface:
         points = surface["points"]
         normals = surface["normals_inward"]
         radius = float(surface["radius_m"])
         com = surface["com_m"]
+    return build_observed_inputs(part, PART_HAND[part], source, pose, points, normals, com, radius,
+                                 feat_norm=feat_norm, com_feat=com_feat, contact_geom=contact_geom, seed=seed)
+
+
+def build_observed_inputs(part, hand, source, pose, points, normals, com, radius, *,
+                          feat_norm=False, com_feat=True, contact_geom=False, seed=17):
+    """Encode a sampled rigid surface and one hand's measured contacts in the same local frame."""
+    records = source["contacts"]
     centers, pid, cn, curv, local, lmask = patch_data(points, normals)
     ufeat, rel, links = contact_features(records, points, normals, centers, radius, contact_geom)
     patch = [centers / radius, cn, curv[:, None]]
@@ -114,7 +121,7 @@ def build_inputs(part, *, feat_norm=False, com_feat=True, contact_geom=False, se
         for key, entry in stats.items():
             array[key] = (array[key] - np.asarray(entry["mean"], np.float32)) / np.asarray(entry["std"], np.float32)
     features = {key: torch.from_numpy(value) for key, value in array.items()}
-    ctx = {"part": part, "hand": PART_HAND[part], "points_m": points, "normals_inward": normals,
+    ctx = {"part": part, "hand": hand, "points_m": points, "normals_inward": normals,
            "com_m": com, "radius_m": radius, "link_contacts": links,
            "active_units": [name for u, name in enumerate(UNITS) if ufeat[u, 9]],
            "part_pose_vr": pose, "source": {**source, "surface_seed": seed}}

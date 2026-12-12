@@ -12,7 +12,7 @@ import torch
 ROOT = Path(__file__).resolve().parent
 from models.partition_vocab import PartitionVocab, enumerate_valid
 from models.stage1_model import Stage1Net
-from models.observations import canonical_order, observed_group_masks
+from models.observations import canonical_order, observed_group_masks, observed_subset_masks
 from models.stage2_cond_model import Stage2CondNet
 from models.observations import UNITS
 from features import build_inputs
@@ -34,28 +34,33 @@ def load_network(name, net):
     }
     if digest != expected[name]:
         raise ValueError(f"Checkpoint for {name} differs from the baseline: {digest}")
+    return load_weights(path, net, digest)
+
+
+def load_weights(path, net, digest=None):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     state = checkpoint["model"]
     net.load_state_dict(state, strict=True)
     net.eval()
     return {
-        "path": str(path.relative_to(ROOT)), "sha256": digest,
+        "path": str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path),
+        "sha256": digest or sha(path),
         "class": type(net).__name__, "epoch": checkpoint["epoch"],
         "n_parameters": sum(p.numel() for p in net.parameters()),
         "state_loaded_strictly": True, "training_args": checkpoint["args"],
     }
 
 
-def batch_for(part, net):
-    features, context = build_inputs(part, seed=SEED, contact_geom=False,
-                                     com_feat=(net == 2), feat_norm=(net == 2))
+def batch_for(part, net, input_builder=build_inputs):
+    features, context = input_builder(part, seed=SEED, contact_geom=False,
+                                      com_feat=(net == 2), feat_norm=(net == 2))
     batch = {k: t.unsqueeze(0) for k, t in features.items()}
     if not all(torch.isfinite(t).all() for t in batch.values()):
         raise ValueError(f"{part}: nonfinite observed inputs for Net{net}")
     return batch, context
 
 
-def decode_partition(model, features, context, partition):
+def decode_partition(model, features, context, partition, underside):
     groups = [list(partition[i]) for i in canonical_order(partition)]
     membership = np.full(len(UNITS), -1, np.int64)
     for i, group in enumerate(groups):
@@ -99,7 +104,7 @@ def decode_partition(model, features, context, partition):
                     for point, value in zip(points, values)]
         expanded.sort(key=lambda x: (-sum(x[1]), x[0]))
         beams = expanded if k == len(groups) - 1 else expanded[:BEAM_WIDTH]
-    return groups, masks.sum(axis=1).tolist(), beams, (greedy_ids, greedy_terms)
+    return groups, masks.sum(axis=1).tolist(), masks[:, underside].sum(axis=1).tolist(), beams, (greedy_ids, greedy_terms)
 
 
 def candidate(context, groups, prediction, partition):
@@ -117,32 +122,43 @@ def candidate(context, groups, prediction, partition):
             "contact_log_probability": sum(logp), "joint_log_probability": partition["log_probability"] + sum(logp)}
 
 
-def predict(part, net1, net2, vocab):
-    inp1, context1 = batch_for(part, 1)
-    inp2, context = batch_for(part, 2)
-    if (context["source"] != context1["source"] or
-            not np.array_equal(context1["points_m"], context["points_m"])):
+def predict(part, net1, net2, vocab, *, input_builder=build_inputs, shared_contact_net1=False):
+    if not shared_contact_net1:
+        inp1, context1 = batch_for(part, 1, input_builder)
+    inp2, context = batch_for(part, 2, input_builder)
+    if not shared_contact_net1 and (context["source"] != context1["source"] or
+                                   not np.array_equal(context1["points_m"], context["points_m"])):
         raise ValueError("Encoders saw different source observations or surface indices")
     units = context["active_units"]
     if "thumb" not in units or len(units) < 3:
-        raise ValueError(f"{part}: S2 frozen-model experiment requires thumb and two other observed units")
+        raise ValueError(f"{part}: frozen-model inference requires thumb and two other observed units")
     valid = enumerate_valid(units, "thumb", 3)
     classes = sorted(vocab.id_of(p) for p in valid)
     if not classes:
         raise ValueError(f"No eligible pretrained class for {units}")
-    logits, _, pass_logits = net1(inp1)
+    if shared_contact_net1:
+        masks = observed_subset_masks(context["link_contacts"], 0, context["points_m"], context["radius_m"])
+        inp1 = {**inp2, "surface_subset_mask": torch.from_numpy(masks)[None]}
+        logits = net1.partition_scores_from_observations(inp1)
+        pass_logits = None  # This partition scorer does not have the standalone Net1 pass head.
+    else:
+        logits, _, pass_logits = net1(inp1)
     valid_logits = logits[0, classes]
     if not torch.isfinite(valid_logits).all():
         raise ValueError("Nonfinite Net1 prediction")
     logp = valid_logits.log_softmax(0)
     order = sorted(range(len(classes)), key=lambda i: (-float(logp[i]), classes[i]))
+    z = context["points_m"][:, 2]
+    underside = np.isclose(z, z.min(), atol=1e-6, rtol=0.) & (context["normals_inward"][:, 2] > .999)
     partitions, proposals, greedy = [], [], None
     for rank, i in enumerate(order, start=1):
         cid = classes[i]
-        groups, counts, beam_pred, greedy_pred = decode_partition(net2, inp2, context, vocab.classes[cid])
+        groups, counts, below_counts, beam_pred, greedy_pred = decode_partition(
+            net2, inp2, context, vocab.classes[cid], underside)
         p = {"rank": rank, "partition_id": cid, "groups": groups, "net1_logit": float(valid_logits[i]),
-             "log_probability": float(logp[i]), "pass_head_probability": float(torch.sigmoid(pass_logits[0, cid])),
-             "group_surface_candidate_counts": counts}
+             "log_probability": float(logp[i]),
+             "pass_head_probability": None if pass_logits is None else float(torch.sigmoid(pass_logits[0, cid])),
+             "group_surface_candidate_counts": counts, "group_underside_candidate_counts": below_counts}
         partitions.append(p)
         proposals.extend(candidate(context, groups, pred, p) for pred in beam_pred)
         if rank == 1:
@@ -154,27 +170,42 @@ def predict(part, net1, net2, vocab):
     greedy["beam_rank"] = next((c["rank"] for c in proposals if c["partition_id"] == greedy["partition_id"]
                               and [p["point_index"] for p in c["points"]] ==
                               [p["point_index"] for p in greedy["points"]]), None)
+    decoded_below = sorted({p["point_index"] for c in [greedy, *proposals] for p in c["points"]
+                            if underside[p["point_index"]]})
     return {"part": part, "hand": context["hand"], "source": context["source"], "active_units": units,
             "net1_forward_executed": True, "net2_forward_executed": True,
             "part_pose_vr": context["part_pose_vr"], "radius_m": float(context["radius_m"]),
             "n_surface_points": len(context["points_m"]), "n_eligible_partitions": len(classes),
             "n_net1_output_classes": len(vocab), "partitions": partitions,
-            "greedy": greedy, "candidates": proposals}
+            "greedy": greedy, "candidates": proposals,
+            "underside": {"surface_samples": int(underside.sum()), "decoded_point_indices": decoded_below}}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="Output prediction JSON for the planner.")
-    output = parser.parse_args().output
+    parser.add_argument("--net1-shared-contact", type=Path, metavar="PT",
+                        help="Score partitions with the trained contact-aware Net1. Keep the original Net2 decoder.")
+    args = parser.parse_args()
+    output = args.output
+    if args.net1_shared_contact and output.exists():
+        parser.error(f"Output already exists: {output}")
     torch.manual_seed(SEED)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     torch.use_deterministic_algorithms(True)
     vocab = PartitionVocab.load(ROOT / "data/partition_vocab.json")
-    net1 = Stage1Net(len(vocab))
+    shared = args.net1_shared_contact is not None
+    if shared:
+        net1 = Stage2CondNet(vocab, d_pf=11, d_ptf=10, shared_contact_prior=True)
+        net1_metadata = load_weights(args.net1_shared_contact.resolve(), net1)
+        net1_metadata["used_for"] = "partition_scores_from_observations"
+    else:
+        net1 = Stage1Net(len(vocab))
+        net1_metadata = load_network("stage1_v11", net1)
     net2 = Stage2CondNet(vocab, d_pf=11, d_ptf=10)
     report = {"seed": SEED, "dataset": "demo_share_261127/4_S2", "training_dataset": "Dexonomy Shadow",
               "network_inference_executed": True, "training_performed": False,
-              "net1": load_network("stage1_v11", net1), "net2": load_network("stage2_cond_v1", net2),
+              "net1": net1_metadata, "net2": load_network("stage2_cond_v1", net2),
               "partition_vocab_sha256": sha(ROOT / "data/partition_vocab.json"),
               "net2_feature_statistics_sha256": sha(ROOT / "data/feat_stats.json"),
               "coordinates": "Physical part-local right-handed meters after component scaling. normal_part points outward; decoder normals point inward.",
@@ -182,7 +213,7 @@ def main():
               "parts": {}}
     with torch.inference_mode():
         for part in ("base", "lid"):
-            report["parts"][part] = predict(part, net1, net2, vocab)
+            report["parts"][part] = predict(part, net1, net2, vocab, shared_contact_net1=shared)
     output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix(f".{os.getpid()}.tmp")
     temp.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
@@ -191,6 +222,10 @@ def main():
         print(s["part"], s["active_units"], s["n_eligible_partitions"], "eligible partitions;",
               len(s["candidates"]), "beam triples; greedy surface indices",
               [p["point_index"] for p in s["greedy"]["points"]], flush=True)
+    base = report["parts"]["base"]
+    print("Base underside surface samples:", base["underside"]["surface_samples"],
+          "| eligible by Net2 mask per partition:", [p["group_underside_candidate_counts"] for p in base["partitions"]],
+          "| decoded underside IDs:", base["underside"]["decoded_point_indices"], flush=True)
     print(output)
 
 

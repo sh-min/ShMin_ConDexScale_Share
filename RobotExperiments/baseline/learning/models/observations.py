@@ -95,3 +95,20 @@ def _observed_surface_mask(contacts, row, use, points, radius):
     if not mask.any():
         mask[np.argsort(distances)[:32]] = True
     return mask
+
+
+def observed_subset_masks(contacts, row, points, radius):
+    """Build the shared-contact Net1 masks indexed by the bitset of hand units."""
+    points = np.asarray(points, dtype=np.float64)
+    units = np.asarray(_LINK_UNIT)
+    active = (units >= 0) & (units < N_UNIT) & contacts["link_contact"][row].astype(bool)
+    link_bits = np.zeros(len(units), dtype=np.int64)
+    link_bits[active] = 1 << units[active]
+    masks = np.zeros((1 << N_UNIT, len(points)), dtype=bool)
+    ids = np.arange(1, len(masks))  # Row zero is the padded empty group.
+    observed_ids = ids & np.bitwise_or.reduce(link_bits, initial=0)
+    for observed in np.unique(observed_ids):
+        use = (link_bits & observed) != 0
+        mask = _observed_surface_mask(contacts, row, use, points, radius) if use.any() else True
+        masks[ids[observed_ids == observed]] = mask
+    return masks
